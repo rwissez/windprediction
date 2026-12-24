@@ -4,7 +4,8 @@
   "completed_at_utc": "2026-10-04T09:31:11.878290Z",
   "test_origin_count": 1092,
   "origin_manifest_sha256": "c8baa613c782347ced0c73d19a13d86a49faafd06168269e209eab59bdd91c3c",
-  "selection_manifest_sha256": "b8dc7bd498117a646686c626912f985481d64d869f2bb656134cc1098ccd2ee0",
+  "original_selection_manifest_sha256": "b8dc7bd498117a646686c626912f985481d64d869f2bb656134cc1098ccd2ee0",
+  "selection_manifest_sha256": "af4233728520f4a2a9605b4b34cf8042c5c3b745faff52181ed563fa25252829",
   "models": {
     "fcnn": {
       "checkpoint": "output_results/output/models/fcnn_tuned_best.pt",

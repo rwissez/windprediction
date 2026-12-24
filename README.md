@@ -35,6 +35,7 @@ python src/predict_uncertainty_day.py --checkpoint runs/wind_u6_first/finetune_c
 
 - [单步模型](src/models/) 使用 72 × 11 的历史特征，特征顺序和缩放参数见 [data/processed](data/processed/)。TCN 需要将特征维放在时间维之前。
 - [多步模型](src/multistep/) 的权重内含对应的配置和缩放参数。用 `build_model` 和检查点内的 `config` 构建网络，再加载 `model_state_dict`。推理前后使用该检查点内的 `scaler`。
+- [选模记录](output_results/manifests/selection_manifest.json) 中的文件路径已改为仓库相对路径。[评估记录](output_results/manifests/test_evaluation_manifest.json) 分别保存了原始文件与发布版本的校验值。原始训练集和评估结果表仅保留引用，重新训练和评估需要自行准备数据。
 - [Wind-U6](src/uncertainty/) 包括不确定性估计、缺失修复和校准。对应的训练配置、特征表和训练日志位于 [runs/wind_u6_first](runs/wind_u6_first/)。原始运行记录中的服务器路径仅供追溯。
 - [cloud_package](cloud_package/) 和 [deliverables](deliverables/) 保留早期模型实现及部署补丁。日常使用请从根目录的 [src](src/) 运行。原始观测、训练数据集和项目汇报材料未随模型发布。
 

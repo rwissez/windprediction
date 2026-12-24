@@ -2,3 +2,9 @@
 *.png binary
 *.sh text eol=lf
 WEIGHTS.sha256 text eol=lf
+output_results/manifests/*.json -text
+output_results/manifests/*.sha256 text eol=lf
+worklog/versions/data_manifest.json -text
+src/multistep/configs/search_spaces.yaml -text
+data/processed/*.json -text
+*.csv -text
