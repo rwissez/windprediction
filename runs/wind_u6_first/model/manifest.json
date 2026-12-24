@@ -1,0 +1,14 @@
+{
+  "train_samples": 5446,
+  "validation_samples": 311,
+  "numeric_fields": 14,
+  "dry_run_loss": 7.882729530334473,
+  "excluded_all_missing_history": 1,
+  "best_validation_nll": 2.8066507458686827,
+  "epochs_completed": 24,
+  "split_counts": {
+    "train": 5446,
+    "validation": 311
+  },
+  "seed": 20261007
+}

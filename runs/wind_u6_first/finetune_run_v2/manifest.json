@@ -1,0 +1,10 @@
+{
+  "base_checkpoint": "/home/ubuntu/wind_u6_workspace/wind_u6_cloud_package_20261007/runs/wind_u6_first/model/best.pt",
+  "data_dir": "/home/ubuntu/wind_u6_workspace/wind_u6_cloud_package_20261007/runs/wind_u6_first/finetune_corpus",
+  "train_samples": 6361,
+  "validation_samples": 311,
+  "best_validation_nll": 2.8759650588035583,
+  "epochs_completed": 9,
+  "learning_rate": 2e-05,
+  "include_test_adaptation": true
+}

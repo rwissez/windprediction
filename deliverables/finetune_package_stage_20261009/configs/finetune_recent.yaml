@@ -1,0 +1,28 @@
+data:
+  input_dir: output/finetune_corpus
+  run_dir: output/finetune_run
+model:
+  dimension: 64
+  heads: 4
+  layers: 6
+  dropout: 0.1
+  uem_samples: 4
+training:
+  seed: 20261007
+  batch_size: 16
+  epochs: 12
+  patience: 4
+  learning_rate: 0.0001
+  weight_decay: 0.0001
+  gradient_clip: 1.0
+loss:
+  forecast_weight: 1.0
+  repair_weight: 0.5
+  identity_weight: 0.1
+  physical_weight: 0.05
+inference:
+  mc_passes: 20
+  confidence_epsilons_knots: [1.0, 2.0]
+split:
+  train: train
+  validation: validation

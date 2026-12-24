@@ -1,0 +1,7 @@
+Place the original merged observation CSV here as:
+
+    data/cnc_merged_raw.csv
+
+Required columns: station, valid, sknt.
+Keep all other meteorological, categorical, QC-source and METAR columns.
+Do not upload a previously screened or interpolated CSV as the raw input.

@@ -1,0 +1,113 @@
+{
+  "feature_order": [
+    "sknt",
+    "drct_sin",
+    "drct_cos",
+    "tmpf",
+    "dwpf",
+    "relh",
+    "alti",
+    "hour_sin",
+    "hour_cos",
+    "day_of_year_sin",
+    "day_of_year_cos"
+  ],
+  "target": "sknt",
+  "target_unit": "knots",
+  "input_shapes": {
+    "original_sequence": [
+      null,
+      72,
+      11
+    ],
+    "flat_fcnn": [
+      null,
+      792
+    ],
+    "tcn_channels_first": [
+      null,
+      11,
+      72
+    ]
+  },
+  "target_scaling": {
+    "fit_source": "accepted train_20min windows only",
+    "mean_knots": 8.533210632965787,
+    "scale_knots": 4.697597644013114,
+    "count": 100762,
+    "inverse_transform": "y_knots = y * scale_knots + mean_knots",
+    "source_file": "data/processed/scaler_20min.json"
+  },
+  "splits": [
+    {
+      "split": "train",
+      "samples": 100762,
+      "original_shape": [
+        100762,
+        72,
+        11
+      ],
+      "flat_shape": [
+        100762,
+        792
+      ],
+      "tcn_shape": [
+        100762,
+        11,
+        72
+      ],
+      "files": {
+        "original": "train_windows_20min.npz",
+        "flat": "train_windows_20min_flat.npz",
+        "tcn": "train_windows_20min_tcn.npz"
+      }
+    },
+    {
+      "split": "validation",
+      "samples": 31512,
+      "original_shape": [
+        31512,
+        72,
+        11
+      ],
+      "flat_shape": [
+        31512,
+        792
+      ],
+      "tcn_shape": [
+        31512,
+        11,
+        72
+      ],
+      "files": {
+        "original": "validation_windows_20min.npz",
+        "flat": "validation_windows_20min_flat.npz",
+        "tcn": "validation_windows_20min_tcn.npz"
+      }
+    },
+    {
+      "split": "test",
+      "samples": 75608,
+      "original_shape": [
+        75608,
+        72,
+        11
+      ],
+      "flat_shape": [
+        75608,
+        792
+      ],
+      "tcn_shape": [
+        75608,
+        11,
+        72
+      ],
+      "files": {
+        "original": "test_windows_20min.npz",
+        "flat": "test_windows_20min_flat.npz",
+        "tcn": "test_windows_20min_tcn.npz"
+      }
+    }
+  ],
+  "note": "Only X is reshaped/transposed. y is copied unchanged from the original NPZ. No windows or scalers are refitted."
+}

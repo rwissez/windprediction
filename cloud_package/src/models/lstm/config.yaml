@@ -1,0 +1,56 @@
+model:
+  name: lstm
+  description: Two-layer LSTM for next 20-minute wind-speed (sknt) prediction
+  input_shape: [72, 11]
+  input_size: 11
+  sequence_length: 72
+  num_lstm_layers: 2
+  hidden_dimensions: [64, 32]
+  batch_first: true
+  dropout: 0.2
+  output_size: 1
+  target: sknt
+  target_unit: knots
+
+training:
+  seed: 42
+  loss: MSELoss
+  optimizer: Adam
+  learning_rate: 0.001
+  batch_size: 128
+  epochs: 100
+  early_stopping_patience: 10
+  scheduler:
+    name: ReduceLROnPlateau
+    mode: min
+  scheduler_patience: 5
+  scheduler_factor: 0.5
+  checkpoint_every_epochs: 10
+
+modes:
+  quick:
+    epochs: 30
+    max_train_samples: 10000
+    max_validation_samples: 5000
+    max_test_samples: 5000
+  full:
+    epochs: 100
+    max_train_samples: null
+    max_validation_samples: null
+    max_test_samples: null
+
+data:
+  processed_dir: data/processed
+  train_file: train_windows_20min.npz
+  validation_file: validation_windows_20min.npz
+  test_file: test_windows_20min.npz
+  scaler_file: scaler_20min.json
+  feature_order_file: feature_order.json
+
+output:
+  root: output
+  best_model: models/lstm_best.pt
+  checkpoint_dir: models/checkpoints/lstm
+  log: logs/lstm_log.csv
+  metrics: metrics/lstm_metrics.csv
+  predictions: predictions/lstm_predictions.csv

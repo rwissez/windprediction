@@ -1,0 +1,3246 @@
+{
+  "schema_version": 1,
+  "created_at_utc": "2026-10-04T09:29:51.044110Z",
+  "experiment_id": "five-model-direct72-20261004",
+  "code_snapshot_sha256": "56ebed5fe7c106d66868a063bd996e83671e140d6d95edb26127fb056bcff768",
+  "data_manifest_sha256": "aeff8946e50e5844fe98a147e54f3a448dd44a33af0af7116ea5245f29199f9e",
+  "origin_manifest_sha256": "c8baa613c782347ced0c73d19a13d86a49faafd06168269e209eab59bdd91c3c",
+  "search_space_sha256": "75b7583c6df785d5d8741ac1aa6e7104412e80e858b76a097a02cec7533fc52e",
+  "seed": 42,
+  "split_definitions": {
+    "train": "2007-2016",
+    "early_stop": "2017-2018",
+    "selection": "2019-2021",
+    "stress": "2022",
+    "test": "2023-2026-10-02"
+  },
+  "issue_time_utc": "2026-10-10T00:00:00Z",
+  "history_steps": 72,
+  "horizon_steps": 72,
+  "cadence_minutes": 20,
+  "feature_order": [
+    "sknt",
+    "drct_sin",
+    "drct_cos",
+    "tmpf",
+    "dwpf",
+    "relh",
+    "alti",
+    "hour_sin",
+    "hour_cos",
+    "day_of_year_sin",
+    "day_of_year_cos"
+  ],
+  "scaler_policy": "fit on valid training history inputs and targets only; refit on 2007-2018 for final models",
+  "loss_definition": "mean of valid-label MSE per lead, then mean across leads with labels",
+  "selection_score_definition": "equal-weight mean of MAE over leads 1-12, 13-24, 25-48, 49-72; all bands required",
+  "per_model_candidate_count": 8,
+  "candidates": {
+    "fcnn": [
+      {
+        "candidate_id": "fcnn_01",
+        "config": {
+          "hidden_dims": [
+            256,
+            128,
+            64
+          ],
+          "dropout": 0.1,
+          "learning_rate": 0.001,
+          "batch_size": 128,
+          "candidate_id": "fcnn_01",
+          "seed": 42
+        },
+        "status": "completed",
+        "selection_score": 2.7950011919068967,
+        "band_metrics": {
+          "1-12": {
+            "mae": 2.0455255643150805,
+            "rmse": 2.729063830992349,
+            "r2": 0.5945833897378981,
+            "bias": 0.16625538686670085,
+            "valid_count": 9556,
+            "coverage": 0.9782964782964783,
+            "high_wind_count": 447,
+            "high_wind_mae": 4.7825258348878865,
+            "high_wind_bias": -4.696055915798383
+          },
+          "13-24": {
+            "mae": 2.395379574744256,
+            "rmse": 3.191798575183273,
+            "r2": 0.387636832531038,
+            "bias": 0.24597771384221798,
+            "valid_count": 9373,
+            "coverage": 0.9595618345618345,
+            "high_wind_count": 432,
+            "high_wind_mae": 6.260634135316919,
+            "high_wind_bias": -6.260634135316919
+          },
+          "25-48": {
+            "mae": 2.9847080151193865,
+            "rmse": 3.9352796135926904,
+            "r2": 0.22398471651345808,
+            "bias": 0.41324978569225357,
+            "valid_count": 18937,
+            "coverage": 0.9693386568386568,
+            "high_wind_count": 1250,
+            "high_wind_mae": 6.8661116542816165,
+            "high_wind_bias": -6.8259311946868895
+          },
+          "49-72": {
+            "mae": 3.754391613448864,
+            "rmse": 4.797942964734408,
+            "r2": 0.08222371874524914,
+            "bias": 0.13289944254482916,
+            "valid_count": 19148,
+            "coverage": 0.9801392301392301,
+            "high_wind_count": 2419,
+            "high_wind_mae": 7.355885004593154,
+            "high_wind_bias": -7.334997815009531
+          }
+        },
+        "valid_label_counts": {
+          "1-12": 9556,
+          "13-24": 9373,
+          "25-48": 18937,
+          "49-72": 19148
+        },
+        "best_epoch": 1,
+        "runtime_seconds": 28.53969360003248,
+        "checkpoint_path": "output_results/output/models/tuning/fcnn/fcnn_01/best.pt",
+        "checkpoint_sha256": "f4e8963b7f03ecd8234cb287fcb4fec4cc986012de2534ebdc1fb1c61e733d3a",
+        "optimizer": "Adam",
+        "earlystop_score": 2.7737770815286167,
+        "parameter_count": 248840,
+        "log_path": "output_results/output/models/tuning/fcnn/fcnn_01/training.csv",
+        "log_sha256": "d2c12be7bb12bafeb6670aa3eb74dc7669265a576186710f3424cc80e37c7dd8"
+      },
+      {
+        "candidate_id": "fcnn_02",
+        "config": {
+          "hidden_dims": [
+            256,
+            128
+          ],
+          "dropout": 0.1,
+          "learning_rate": 0.0003,
+          "batch_size": 256,
+          "candidate_id": "fcnn_02",
+          "seed": 42
+        },
+        "status": "completed",
+        "selection_score": 2.740049704426783,
+        "band_metrics": {
+          "1-12": {
+            "mae": 2.0020787332685686,
+            "rmse": 2.6792785880361083,
+            "r2": 0.609240182999536,
+            "bias": 0.12200234294586373,
+            "valid_count": 9556,
+            "coverage": 0.9782964782964783,
+            "high_wind_count": 447,
+            "high_wind_mae": 4.4117332347554115,
+            "high_wind_bias": -4.1894537522488795
+          },
+          "13-24": {
+            "mae": 2.350466493174957,
+            "rmse": 3.1477039122447463,
+            "r2": 0.4044395417416392,
+            "bias": 0.11714403044003555,
+            "valid_count": 9373,
+            "coverage": 0.9595618345618345,
+            "high_wind_count": 432,
+            "high_wind_mae": 6.386572741799885,
+            "high_wind_bias": -6.382222070738122
+          },
+          "25-48": {
+            "mae": 2.9361413915752705,
+            "rmse": 3.8652490151060235,
+            "r2": 0.2513582559674543,
+            "bias": 0.15675357446037502,
+            "valid_count": 18937,
+            "coverage": 0.9693386568386568,
+            "high_wind_count": 1250,
+            "high_wind_mae": 7.298244030380249,
+            "high_wind_bias": -7.267720586776734
+          },
+          "49-72": {
+            "mae": 3.6715121996883364,
+            "rmse": 4.697055754327071,
+            "r2": 0.12041442518363543,
+            "bias": -0.022714209252766484,
+            "valid_count": 19148,
+            "coverage": 0.9801392301392301,
+            "high_wind_count": 2419,
+            "high_wind_mae": 7.409672016839244,
+            "high_wind_bias": -7.396546387879402
+          }
+        },
+        "valid_label_counts": {
+          "1-12": 9556,
+          "13-24": 9373,
+          "25-48": 18937,
+          "49-72": 19148
+        },
+        "best_epoch": 2,
+        "runtime_seconds": 17.509949899977073,
+        "checkpoint_path": "output_results/output/models/tuning/fcnn/fcnn_02/best.pt",
+        "checkpoint_sha256": "cc0430b249faed9e17896f4e3a7c2a0c8b5a12ad12a70698ca46e1adbfae827c",
+        "optimizer": "Adam",
+        "earlystop_score": 2.7160772199711065,
+        "parameter_count": 245192,
+        "log_path": "output_results/output/models/tuning/fcnn/fcnn_02/training.csv",
+        "log_sha256": "7673da1ec1290f43e3f6586c549a4302a7089a689804f10d4ce74c614c37fc2b"
+      },
+      {
+        "candidate_id": "fcnn_03",
+        "config": {
+          "hidden_dims": [
+            256,
+            128,
+            64
+          ],
+          "dropout": 0.3,
+          "learning_rate": 0.001,
+          "batch_size": 256,
+          "candidate_id": "fcnn_03",
+          "seed": 42
+        },
+        "status": "completed",
+        "selection_score": 2.7535224695612017,
+        "band_metrics": {
+          "1-12": {
+            "mae": 1.9700047111052157,
+            "rmse": 2.66217718343525,
+            "r2": 0.6142125774098175,
+            "bias": -0.10097346863720695,
+            "valid_count": 9556,
+            "coverage": 0.9782964782964783,
+            "high_wind_count": 447,
+            "high_wind_mae": 5.092272860891867,
+            "high_wind_bias": -5.0483394618535735
+          },
+          "13-24": {
+            "mae": 2.3404505534422864,
+            "rmse": 3.158905371847091,
+            "r2": 0.4001932615234606,
+            "bias": -0.2563256216217077,
+            "valid_count": 9373,
+            "coverage": 0.9595618345618345,
+            "high_wind_count": 432,
+            "high_wind_mae": 6.947441013874831,
+            "high_wind_bias": -6.947026156716877
+          },
+          "25-48": {
+            "mae": 2.959581181763432,
+            "rmse": 3.9267553436904037,
+            "r2": 0.2273429527691032,
+            "bias": -0.1958609080814463,
+            "valid_count": 18937,
+            "coverage": 0.9693386568386568,
+            "high_wind_count": 1250,
+            "high_wind_mae": 7.929918132400513,
+            "high_wind_bias": -7.927508882522583
+          },
+          "49-72": {
+            "mae": 3.744053431933873,
+            "rmse": 4.790305467751051,
+            "r2": 0.08514327600682448,
+            "bias": -0.16506593755822055,
+            "valid_count": 19148,
+            "coverage": 0.9801392301392301,
+            "high_wind_count": 2419,
+            "high_wind_mae": 7.641127214790524,
+            "high_wind_bias": -7.634236967923376
+          }
+        },
+        "valid_label_counts": {
+          "1-12": 9556,
+          "13-24": 9373,
+          "25-48": 18937,
+          "49-72": 19148
+        },
+        "best_epoch": 4,
+        "runtime_seconds": 20.710984899895266,
+        "checkpoint_path": "output_results/output/models/tuning/fcnn/fcnn_03/best.pt",
+        "checkpoint_sha256": "d07f3f2b203e9a1ad4239137e09c06c2223f45ed73318d59976c664cec2461bc",
+        "optimizer": "Adam",
+        "earlystop_score": 2.7311858107213904,
+        "parameter_count": 248840,
+        "log_path": "output_results/output/models/tuning/fcnn/fcnn_03/training.csv",
+        "log_sha256": "95e656e91b4e87c8fbd136fd06ee18802b4fb011c7f8bf310effaa56c6e56a4f"
+      },
+      {
+        "candidate_id": "fcnn_04",
+        "config": {
+          "hidden_dims": [
+            256,
+            128,
+            64
+          ],
+          "dropout": 0.3,
+          "learning_rate": 0.0005,
+          "batch_size": 64,
+          "candidate_id": "fcnn_04",
+          "seed": 42
+        },
+        "status": "completed",
+        "selection_score": 2.796906982884881,
+        "band_metrics": {
+          "1-12": {
+            "mae": 2.0288497437089497,
+            "rmse": 2.7484786396424137,
+            "r2": 0.5887945301054344,
+            "bias": 0.1675617719305365,
+            "valid_count": 9556,
+            "coverage": 0.9782964782964783,
+            "high_wind_count": 447,
+            "high_wind_mae": 5.408983758631969,
+            "high_wind_bias": -5.351176177628622
+          },
+          "13-24": {
+            "mae": 2.3846512339889183,
+            "rmse": 3.2202743314641444,
+            "r2": 0.37666164810804614,
+            "bias": -0.08960821487905375,
+            "valid_count": 9373,
+            "coverage": 0.9595618345618345,
+            "high_wind_count": 432,
+            "high_wind_mae": 7.351319977530727,
+            "high_wind_bias": -7.349175252296306
+          },
+          "25-48": {
+            "mae": 2.9816887801342027,
+            "rmse": 3.9478081572934585,
+            "r2": 0.2190357326533735,
+            "bias": -0.01097431830999283,
+            "valid_count": 18937,
+            "coverage": 0.9693386568386568,
+            "high_wind_count": 1250,
+            "high_wind_mae": 7.911761838150024,
+            "high_wind_bias": -7.902908600234985
+          },
+          "49-72": {
+            "mae": 3.7924381737074526,
+            "rmse": 4.83154304805168,
+            "r2": 0.06932430037211024,
+            "bias": 0.03306216246802348,
+            "valid_count": 19148,
+            "coverage": 0.9801392301392301,
+            "high_wind_count": 2419,
+            "high_wind_mae": 7.51742403031184,
+            "high_wind_bias": -7.482099468425169
+          }
+        },
+        "valid_label_counts": {
+          "1-12": 9556,
+          "13-24": 9373,
+          "25-48": 18937,
+          "49-72": 19148
+        },
+        "best_epoch": 8,
+        "runtime_seconds": 77.31425679998938,
+        "checkpoint_path": "output_results/output/models/tuning/fcnn/fcnn_04/best.pt",
+        "checkpoint_sha256": "da81fbe69de30cd212098b825d3931ded5f1b1516a87174de17ec69bd997dd72",
+        "optimizer": "Adam",
+        "earlystop_score": 2.7082863496858334,
+        "parameter_count": 248840,
+        "log_path": "output_results/output/models/tuning/fcnn/fcnn_04/training.csv",
+        "log_sha256": "e4173724e9b898d5ea77175ff51775523595dc051364f2600ae62f60f009b2a3"
+      },
+      {
+        "candidate_id": "fcnn_05",
+        "config": {
+          "hidden_dims": [
+            256,
+            128,
+            64
+          ],
+          "dropout": 0.1,
+          "learning_rate": 0.0003,
+          "batch_size": 64,
+          "candidate_id": "fcnn_05",
+          "seed": 42
+        },
+        "status": "completed",
+        "selection_score": 2.8318301905219627,
+        "band_metrics": {
+          "1-12": {
+            "mae": 1.9794640479700591,
+            "rmse": 2.6735881217652815,
+            "r2": 0.6108982742729414,
+            "bias": 0.09407615177598444,
+            "valid_count": 9556,
+            "coverage": 0.9782964782964783,
+            "high_wind_count": 447,
+            "high_wind_mae": 4.918355315590332,
+            "high_wind_bias": -4.835268725751497
+          },
+          "13-24": {
+            "mae": 2.3816346511710584,
+            "rmse": 3.225568925668564,
+            "r2": 0.3746102472715237,
+            "bias": -0.1857663711870186,
+            "valid_count": 9373,
+            "coverage": 0.9595618345618345,
+            "high_wind_count": 432,
+            "high_wind_mae": 7.009492410553826,
+            "high_wind_bias": -7.003970539128339
+          },
+          "25-48": {
+            "mae": 3.0719596876440627,
+            "rmse": 4.069793519002165,
+            "r2": 0.17002724761400878,
+            "bias": -0.2380461192227986,
+            "valid_count": 18937,
+            "coverage": 0.9693386568386568,
+            "high_wind_count": 1250,
+            "high_wind_mae": 8.120014002227784,
+            "high_wind_bias": -8.077929315948486
+          },
+          "49-72": {
+            "mae": 3.89426237530267,
+            "rmse": 4.976435341405256,
+            "r2": 0.012667576988371843,
+            "bias": -0.08794153541021464,
+            "valid_count": 19148,
+            "coverage": 0.9801392301392301,
+            "high_wind_count": 2419,
+            "high_wind_mae": 7.69830923506227,
+            "high_wind_bias": -7.632506602950804
+          }
+        },
+        "valid_label_counts": {
+          "1-12": 9556,
+          "13-24": 9373,
+          "25-48": 18937,
+          "49-72": 19148
+        },
+        "best_epoch": 4,
+        "runtime_seconds": 60.15202879998833,
+        "checkpoint_path": "output_results/output/models/tuning/fcnn/fcnn_05/best.pt",
+        "checkpoint_sha256": "7b9edce1c549bb58a012746242257ec36e5697b775a37534bc49806bc950fe24",
+        "optimizer": "Adam",
+        "earlystop_score": 2.756137310227486,
+        "parameter_count": 248840,
+        "log_path": "output_results/output/models/tuning/fcnn/fcnn_05/training.csv",
+        "log_sha256": "2fd60d1bc37fcd480a18306df34d14db704fe50a08f849d29f96c0163e1951f2"
+      },
+      {
+        "candidate_id": "fcnn_06",
+        "config": {
+          "hidden_dims": [
+            256,
+            128,
+            64
+          ],
+          "dropout": 0.3,
+          "learning_rate": 0.0003,
+          "batch_size": 256,
+          "candidate_id": "fcnn_06",
+          "seed": 42
+        },
+        "status": "completed",
+        "selection_score": 2.724510985413243,
+        "band_metrics": {
+          "1-12": {
+            "mae": 1.9756806842848664,
+            "rmse": 2.67010500224114,
+            "r2": 0.6119114482769132,
+            "bias": 0.06859917069838704,
+            "valid_count": 9556,
+            "coverage": 0.9782964782964783,
+            "high_wind_count": 447,
+            "high_wind_mae": 4.963074632939076,
+            "high_wind_bias": -4.878516832987468
+          },
+          "13-24": {
+            "mae": 2.3164160705154533,
+            "rmse": 3.1515494175043064,
+            "r2": 0.40298347731511874,
+            "bias": -0.2659597396850586,
+            "valid_count": 9373,
+            "coverage": 0.9595618345618345,
+            "high_wind_count": 432,
+            "high_wind_mae": 7.33373420547556,
+            "high_wind_bias": -7.33373420547556
+          },
+          "25-48": {
+            "mae": 2.906894981593575,
+            "rmse": 3.859454375854666,
+            "r2": 0.2536012457730672,
+            "bias": -0.2044349862434245,
+            "valid_count": 18937,
+            "coverage": 0.9693386568386568,
+            "high_wind_count": 1250,
+            "high_wind_mae": 7.95974852104187,
+            "high_wind_bias": -7.940624894332886
+          },
+          "49-72": {
+            "mae": 3.6990522052590773,
+            "rmse": 4.723422486952553,
+            "r2": 0.11051167248140947,
+            "bias": -0.18901210309867947,
+            "valid_count": 19148,
+            "coverage": 0.9801392301392301,
+            "high_wind_count": 2419,
+            "high_wind_mae": 7.667049972712378,
+            "high_wind_bias": -7.656360336254825
+          }
+        },
+        "valid_label_counts": {
+          "1-12": 9556,
+          "13-24": 9373,
+          "25-48": 18937,
+          "49-72": 19148
+        },
+        "best_epoch": 4,
+        "runtime_seconds": 20.681914500077255,
+        "checkpoint_path": "output_results/output/models/tuning/fcnn/fcnn_06/best.pt",
+        "checkpoint_sha256": "baece3d3128821480558feac3f8b981004989e010cc1761e4b9549fd80821fa2",
+        "optimizer": "Adam",
+        "earlystop_score": 2.7050903505935353,
+        "parameter_count": 248840,
+        "log_path": "output_results/output/models/tuning/fcnn/fcnn_06/training.csv",
+        "log_sha256": "c52eb03b3733f6d5673c667b7ce6c3d3922142ac753a7cc9d563ad96f675d1bb"
+      },
+      {
+        "candidate_id": "fcnn_07",
+        "config": {
+          "hidden_dims": [
+            128,
+            64
+          ],
+          "dropout": 0.1,
+          "learning_rate": 0.0005,
+          "batch_size": 256,
+          "candidate_id": "fcnn_07",
+          "seed": 42
+        },
+        "status": "completed",
+        "selection_score": 2.7502749391843824,
+        "band_metrics": {
+          "1-12": {
+            "mae": 1.9726868223175937,
+            "rmse": 2.659796313161963,
+            "r2": 0.6149023129282531,
+            "bias": 0.1514966857637906,
+            "valid_count": 9556,
+            "coverage": 0.9782964782964783,
+            "high_wind_count": 447,
+            "high_wind_mae": 4.474061357895,
+            "high_wind_bias": -4.31671797349149
+          },
+          "13-24": {
+            "mae": 2.3603831031438727,
+            "rmse": 3.1620137580841807,
+            "r2": 0.3990122522191826,
+            "bias": 0.09475039143604543,
+            "valid_count": 9373,
+            "coverage": 0.9595618345618345,
+            "high_wind_count": 432,
+            "high_wind_mae": 6.457462478567053,
+            "high_wind_bias": -6.457462478567053
+          },
+          "25-48": {
+            "mae": 2.9558333537014168,
+            "rmse": 3.869494968536625,
+            "r2": 0.24971259543717284,
+            "bias": 0.32122648473009296,
+            "valid_count": 18937,
+            "coverage": 0.9693386568386568,
+            "high_wind_count": 1250,
+            "high_wind_mae": 7.073520518875122,
+            "high_wind_bias": -7.03638346748352
+          },
+          "49-72": {
+            "mae": 3.7121964775746465,
+            "rmse": 4.724735268658126,
+            "r2": 0.11001717245435916,
+            "bias": 0.05003601630146926,
+            "valid_count": 19148,
+            "coverage": 0.9801392301392301,
+            "high_wind_count": 2419,
+            "high_wind_mae": 7.312290860089747,
+            "high_wind_bias": -7.292362646605171
+          }
+        },
+        "valid_label_counts": {
+          "1-12": 9556,
+          "13-24": 9373,
+          "25-48": 18937,
+          "49-72": 19148
+        },
+        "best_epoch": 2,
+        "runtime_seconds": 16.679029499995522,
+        "checkpoint_path": "output_results/output/models/tuning/fcnn/fcnn_07/best.pt",
+        "checkpoint_sha256": "44fe5010cfc0bde60faed5cc03dffcadd5aa7c6d12934142bf36704f781e8eab",
+        "optimizer": "Adam",
+        "earlystop_score": 2.7112325669390143,
+        "parameter_count": 114440,
+        "log_path": "output_results/output/models/tuning/fcnn/fcnn_07/training.csv",
+        "log_sha256": "951a880f0b25183c045422251f4fd9880a7afbf1f504906682ff4d38fb3922ce"
+      },
+      {
+        "candidate_id": "fcnn_08",
+        "config": {
+          "hidden_dims": [
+            512,
+            256,
+            128
+          ],
+          "dropout": 0.1,
+          "learning_rate": 0.0003,
+          "batch_size": 256,
+          "candidate_id": "fcnn_08",
+          "seed": 42
+        },
+        "status": "completed",
+        "selection_score": 2.7582652549320277,
+        "band_metrics": {
+          "1-12": {
+            "mae": 2.0024142910018035,
+            "rmse": 2.6710217299919057,
+            "r2": 0.6116449174712838,
+            "bias": -0.3440628059741691,
+            "valid_count": 9556,
+            "coverage": 0.9782964782964783,
+            "high_wind_count": 447,
+            "high_wind_mae": 4.84761142410688,
+            "high_wind_bias": -4.760607848498112
+          },
+          "13-24": {
+            "mae": 2.3486337380921536,
+            "rmse": 3.14787047903323,
+            "r2": 0.4043765096265862,
+            "bias": -0.2634119305274383,
+            "valid_count": 9373,
+            "coverage": 0.9595618345618345,
+            "high_wind_count": 432,
+            "high_wind_mae": 6.569853006689637,
+            "high_wind_bias": -6.566616333193249
+          },
+          "25-48": {
+            "mae": 2.9484521984241954,
+            "rmse": 3.900018436929074,
+            "r2": 0.237829029378132,
+            "bias": -0.27283956576861684,
+            "valid_count": 18937,
+            "coverage": 0.9693386568386568,
+            "high_wind_count": 1250,
+            "high_wind_mae": 7.684901568603515,
+            "high_wind_bias": -7.653635144042969
+          },
+          "49-72": {
+            "mae": 3.733560792209959,
+            "rmse": 4.773612663240718,
+            "r2": 0.0915081795260162,
+            "bias": -0.2864708582942063,
+            "valid_count": 19148,
+            "coverage": 0.9801392301392301,
+            "high_wind_count": 2419,
+            "high_wind_mae": 7.646628844437396,
+            "high_wind_bias": -7.631640820032114
+          }
+        },
+        "valid_label_counts": {
+          "1-12": 9556,
+          "13-24": 9373,
+          "25-48": 18937,
+          "49-72": 19148
+        },
+        "best_epoch": 2,
+        "runtime_seconds": 18.42281759995967,
+        "checkpoint_path": "output_results/output/models/tuning/fcnn/fcnn_08/best.pt",
+        "checkpoint_sha256": "7f77b329a190a37473f5b74eb8ad2ff43d40ac839e7e4f3e78b70307c0e95a73",
+        "optimizer": "Adam",
+        "earlystop_score": 2.7755934471402797,
+        "parameter_count": 579528,
+        "log_path": "output_results/output/models/tuning/fcnn/fcnn_08/training.csv",
+        "log_sha256": "e9791c97d215b190d23f2154e1d5a09f3237cfc19f9275c8a47dee064b658f17"
+      }
+    ],
+    "gru": [
+      {
+        "candidate_id": "gru_01",
+        "config": {
+          "hidden_size_1": 32,
+          "hidden_size_2": 48,
+          "dropout": 0.1,
+          "learning_rate": 0.0005,
+          "batch_size": 128,
+          "candidate_id": "gru_01",
+          "seed": 42
+        },
+        "status": "completed",
+        "selection_score": 2.718993562620161,
+        "band_metrics": {
+          "1-12": {
+            "mae": 1.9481279444824258,
+            "rmse": 2.647571247688982,
+            "r2": 0.6184341813050547,
+            "bias": -0.013679629741427588,
+            "valid_count": 9556,
+            "coverage": 0.9782964782964783,
+            "high_wind_count": 447,
+            "high_wind_mae": 4.589059296337017,
+            "high_wind_bias": -4.377153861709356
+          },
+          "13-24": {
+            "mae": 2.376331988309931,
+            "rmse": 3.198011989195223,
+            "r2": 0.38525036031123727,
+            "bias": -0.28558925034256333,
+            "valid_count": 9373,
+            "coverage": 0.9595618345618345,
+            "high_wind_count": 432,
+            "high_wind_mae": 6.888028926319546,
+            "high_wind_bias": -6.882313821050856
+          },
+          "25-48": {
+            "mae": 2.9114221135596887,
+            "rmse": 3.847749798360165,
+            "r2": 0.2581215918833173,
+            "bias": -0.2679361925902183,
+            "valid_count": 18937,
+            "coverage": 0.9693386568386568,
+            "high_wind_count": 1250,
+            "high_wind_mae": 7.915422249984741,
+            "high_wind_bias": -7.914887612533569
+          },
+          "49-72": {
+            "mae": 3.6400922041285977,
+            "rmse": 4.641001678939776,
+            "r2": 0.14128288520487853,
+            "bias": -0.046298534082723906,
+            "valid_count": 19148,
+            "coverage": 0.9801392301392301,
+            "high_wind_count": 2419,
+            "high_wind_mae": 7.484819486743412,
+            "high_wind_bias": -7.484819486743412
+          }
+        },
+        "valid_label_counts": {
+          "1-12": 9556,
+          "13-24": 9373,
+          "25-48": 18937,
+          "49-72": 19148
+        },
+        "best_epoch": 4,
+        "runtime_seconds": 42.946044599986635,
+        "checkpoint_path": "output_results/output/models/tuning/gru/gru_01/best.pt",
+        "checkpoint_sha256": "b0176f3068ae8c5975039a011b3df638ac7cd5bb12b346fc55445cf995c3657e",
+        "optimizer": "Adam",
+        "earlystop_score": 2.6694229807808094,
+        "parameter_count": 19656,
+        "log_path": "output_results/output/models/tuning/gru/gru_01/training.csv",
+        "log_sha256": "da689f7c09819eaacdfa1e66a6cc8109ac15a7303580669ec28aa0bcf3b4e252"
+      },
+      {
+        "candidate_id": "gru_02",
+        "config": {
+          "hidden_size_1": 96,
+          "hidden_size_2": 16,
+          "dropout": 0.2,
+          "learning_rate": 0.0005,
+          "batch_size": 64,
+          "candidate_id": "gru_02",
+          "seed": 42
+        },
+        "status": "completed",
+        "selection_score": 2.750399107323123,
+        "band_metrics": {
+          "1-12": {
+            "mae": 2.0089093817482935,
+            "rmse": 2.723153318603754,
+            "r2": 0.5963375627587553,
+            "bias": 0.26430584537079765,
+            "valid_count": 9556,
+            "coverage": 0.9782964782964783,
+            "high_wind_count": 447,
+            "high_wind_mae": 4.5371553785848935,
+            "high_wind_bias": -4.390159219703419
+          },
+          "13-24": {
+            "mae": 2.3711298598457677,
+            "rmse": 3.204443564755191,
+            "r2": 0.3827752072742544,
+            "bias": -0.3409615986937077,
+            "valid_count": 9373,
+            "coverage": 0.9595618345618345,
+            "high_wind_count": 432,
+            "high_wind_mae": 6.747201129242226,
+            "high_wind_bias": -6.740063910131101
+          },
+          "25-48": {
+            "mae": 2.940890969196204,
+            "rmse": 3.8749819411584054,
+            "r2": 0.24758326056951208,
+            "bias": 0.09984367213682557,
+            "valid_count": 18937,
+            "coverage": 0.9693386568386568,
+            "high_wind_count": 1250,
+            "high_wind_mae": 7.551924283981323,
+            "high_wind_bias": -7.54911583366394
+          },
+          "49-72": {
+            "mae": 3.680666218502227,
+            "rmse": 4.712077174835294,
+            "r2": 0.11477951139775866,
+            "bias": -0.37501444608900725,
+            "valid_count": 19148,
+            "coverage": 0.9801392301392301,
+            "high_wind_count": 2419,
+            "high_wind_mae": 7.947900887213743,
+            "high_wind_bias": -7.947900887213743
+          }
+        },
+        "valid_label_counts": {
+          "1-12": 9556,
+          "13-24": 9373,
+          "25-48": 18937,
+          "49-72": 19148
+        },
+        "best_epoch": 2,
+        "runtime_seconds": 63.262821699958295,
+        "checkpoint_path": "output_results/output/models/tuning/gru/gru_02/best.pt",
+        "checkpoint_sha256": "bfde5c09fb29a91fbd994c750989b8b66d0b02267f0c508ca9560374a59c9427",
+        "optimizer": "Adam",
+        "earlystop_score": 2.7149795030247783,
+        "parameter_count": 38088,
+        "log_path": "output_results/output/models/tuning/gru/gru_02/training.csv",
+        "log_sha256": "b7c3b5f5cd69f587670a5f2c27d72224f6c43da550710ceec6c4a73e11d75784"
+      },
+      {
+        "candidate_id": "gru_03",
+        "config": {
+          "hidden_size_1": 32,
+          "hidden_size_2": 48,
+          "dropout": 0.2,
+          "learning_rate": 0.0003,
+          "batch_size": 256,
+          "candidate_id": "gru_03",
+          "seed": 42
+        },
+        "status": "completed",
+        "selection_score": 2.7328815716345067,
+        "band_metrics": {
+          "1-12": {
+            "mae": 1.9902952389519502,
+            "rmse": 2.6931862461898173,
+            "r2": 0.6051729248350383,
+            "bias": 0.2342134712130617,
+            "valid_count": 9556,
+            "coverage": 0.9782964782964783,
+            "high_wind_count": 447,
+            "high_wind_mae": 4.647269488981106,
+            "high_wind_bias": -4.477163817258489
+          },
+          "13-24": {
+            "mae": 2.3706407431514265,
+            "rmse": 3.2126877191253604,
+            "r2": 0.37959522171842475,
+            "bias": -0.2231183907754976,
+            "valid_count": 9373,
+            "coverage": 0.9595618345618345,
+            "high_wind_count": 432,
+            "high_wind_mae": 7.243437097028449,
+            "high_wind_bias": -7.243437097028449
+          },
+          "25-48": {
+            "mae": 2.9198623967093917,
+            "rmse": 3.8505072751492637,
+            "r2": 0.2570578815983958,
+            "bias": 0.053376776329685544,
+            "valid_count": 18937,
+            "coverage": 0.9693386568386568,
+            "high_wind_count": 1250,
+            "high_wind_mae": 7.814880019378662,
+            "high_wind_bias": -7.814880019378662
+          },
+          "49-72": {
+            "mae": 3.6507279077252592,
+            "rmse": 4.64852934871122,
+            "r2": 0.13849496065449418,
+            "bias": 0.07986687361285112,
+            "valid_count": 19148,
+            "coverage": 0.9801392301392301,
+            "high_wind_count": 2419,
+            "high_wind_mae": 7.472464643267868,
+            "high_wind_bias": -7.472464643267868
+          }
+        },
+        "valid_label_counts": {
+          "1-12": 9556,
+          "13-24": 9373,
+          "25-48": 18937,
+          "49-72": 19148
+        },
+        "best_epoch": 8,
+        "runtime_seconds": 31.95373639999889,
+        "checkpoint_path": "output_results/output/models/tuning/gru/gru_03/best.pt",
+        "checkpoint_sha256": "71271cb138aae1ec5fe370cd622e76f4496d3f69fcb51bc9ea7d773690326d56",
+        "optimizer": "Adam",
+        "earlystop_score": 2.678418976876557,
+        "parameter_count": 19656,
+        "log_path": "output_results/output/models/tuning/gru/gru_03/training.csv",
+        "log_sha256": "434f38110ec088a98f224ddf8a1f9b34b4e992760440302da437711e7208bbdf"
+      },
+      {
+        "candidate_id": "gru_04",
+        "config": {
+          "hidden_size_1": 32,
+          "hidden_size_2": 32,
+          "dropout": 0.2,
+          "learning_rate": 0.0005,
+          "batch_size": 256,
+          "candidate_id": "gru_04",
+          "seed": 42
+        },
+        "status": "completed",
+        "selection_score": 2.73869758790285,
+        "band_metrics": {
+          "1-12": {
+            "mae": 1.9750016870334988,
+            "rmse": 2.6798367866813715,
+            "r2": 0.6090773448959641,
+            "bias": 0.27958880223305765,
+            "valid_count": 9556,
+            "coverage": 0.9782964782964783,
+            "high_wind_count": 447,
+            "high_wind_mae": 4.374065011939747,
+            "high_wind_bias": -4.1278575293436415
+          },
+          "13-24": {
+            "mae": 2.3692739839349324,
+            "rmse": 3.1877750253670647,
+            "r2": 0.38917973737573186,
+            "bias": -0.2972975947311794,
+            "valid_count": 9373,
+            "coverage": 0.9595618345618345,
+            "high_wind_count": 432,
+            "high_wind_mae": 6.841933126802798,
+            "high_wind_bias": -6.838667357409442
+          },
+          "25-48": {
+            "mae": 2.9422370780009732,
+            "rmse": 3.8712399960623696,
+            "r2": 0.24903572809127916,
+            "bias": 0.07822007634870516,
+            "valid_count": 18937,
+            "coverage": 0.9693386568386568,
+            "high_wind_count": 1250,
+            "high_wind_mae": 7.537591740036011,
+            "high_wind_bias": -7.5359766521453855
+          },
+          "49-72": {
+            "mae": 3.6682776026419965,
+            "rmse": 4.686139476905807,
+            "r2": 0.12449810782798454,
+            "bias": -0.31994218965251087,
+            "valid_count": 19148,
+            "coverage": 0.9801392301392301,
+            "high_wind_count": 2419,
+            "high_wind_mae": 7.794852022003073,
+            "high_wind_bias": -7.794852022003073
+          }
+        },
+        "valid_label_counts": {
+          "1-12": 9556,
+          "13-24": 9373,
+          "25-48": 18937,
+          "49-72": 19148
+        },
+        "best_epoch": 5,
+        "runtime_seconds": 25.81627470010426,
+        "checkpoint_path": "output_results/output/models/tuning/gru/gru_04/best.pt",
+        "checkpoint_sha256": "07b42a5ec53d8e5b41ea41337e2c4b21014484eee385fbacb7db5f2e8ade8262",
+        "optimizer": "Adam",
+        "earlystop_score": 2.685049516545552,
+        "parameter_count": 13032,
+        "log_path": "output_results/output/models/tuning/gru/gru_04/training.csv",
+        "log_sha256": "0a93bf95e84e9cdafdbf3f422543dc24f7c1ba0c1302e55061d9025eab650f96"
+      },
+      {
+        "candidate_id": "gru_05",
+        "config": {
+          "hidden_size_1": 32,
+          "hidden_size_2": 32,
+          "dropout": 0.3,
+          "learning_rate": 0.0005,
+          "batch_size": 256,
+          "candidate_id": "gru_05",
+          "seed": 42
+        },
+        "status": "completed",
+        "selection_score": 2.7457709765084584,
+        "band_metrics": {
+          "1-12": {
+            "mae": 1.985920188066699,
+            "rmse": 2.6917482238402153,
+            "r2": 0.6055944467993278,
+            "bias": 0.3234802955561175,
+            "valid_count": 9556,
+            "coverage": 0.9782964782964783,
+            "high_wind_count": 447,
+            "high_wind_mae": 4.405488563597336,
+            "high_wind_bias": -4.187718710376646
+          },
+          "13-24": {
+            "mae": 2.3735041207289425,
+            "rmse": 3.195169191403968,
+            "r2": 0.386342809104921,
+            "bias": -0.3095637294203981,
+            "valid_count": 9373,
+            "coverage": 0.9595618345618345,
+            "high_wind_count": 432,
+            "high_wind_mae": 6.838112656716947,
+            "high_wind_bias": -6.835110578272078
+          },
+          "25-48": {
+            "mae": 2.945401224445666,
+            "rmse": 3.8758582048960335,
+            "r2": 0.24724292863451747,
+            "bias": 0.0727626994726694,
+            "valid_count": 18937,
+            "coverage": 0.9693386568386568,
+            "high_wind_count": 1250,
+            "high_wind_mae": 7.593895471572876,
+            "high_wind_bias": -7.592404373550415
+          },
+          "49-72": {
+            "mae": 3.678258372792526,
+            "rmse": 4.700850174651182,
+            "r2": 0.11899274078001942,
+            "bias": -0.37892415781521166,
+            "valid_count": 19148,
+            "coverage": 0.9801392301392301,
+            "high_wind_count": 2419,
+            "high_wind_mae": 7.92309231578737,
+            "high_wind_bias": -7.92309231578737
+          }
+        },
+        "valid_label_counts": {
+          "1-12": 9556,
+          "13-24": 9373,
+          "25-48": 18937,
+          "49-72": 19148
+        },
+        "best_epoch": 5,
+        "runtime_seconds": 25.758760700002313,
+        "checkpoint_path": "output_results/output/models/tuning/gru/gru_05/best.pt",
+        "checkpoint_sha256": "06721e8d9b6d7f634df9af04389b71166727c89e6823bbdea873f6a9dc886fbf",
+        "optimizer": "Adam",
+        "earlystop_score": 2.688131856931208,
+        "parameter_count": 13032,
+        "log_path": "output_results/output/models/tuning/gru/gru_05/training.csv",
+        "log_sha256": "943757d715e039c087e3bf97f978bb4f18286340c3a446752fd44e26079b5cc2"
+      },
+      {
+        "candidate_id": "gru_06",
+        "config": {
+          "hidden_size_1": 32,
+          "hidden_size_2": 32,
+          "dropout": 0.3,
+          "learning_rate": 0.0003,
+          "batch_size": 128,
+          "candidate_id": "gru_06",
+          "seed": 42
+        },
+        "status": "completed",
+        "selection_score": 2.7476310850351076,
+        "band_metrics": {
+          "1-12": {
+            "mae": 1.9877899791367037,
+            "rmse": 2.694568539143145,
+            "r2": 0.6047675264015193,
+            "bias": 0.2919612393413143,
+            "valid_count": 9556,
+            "coverage": 0.9782964782964783,
+            "high_wind_count": 447,
+            "high_wind_mae": 4.367569021997302,
+            "high_wind_bias": -4.132234203202079
+          },
+          "13-24": {
+            "mae": 2.383798109484141,
+            "rmse": 3.2047626305013357,
+            "r2": 0.3826522872792837,
+            "bias": -0.3603216146540136,
+            "valid_count": 9373,
+            "coverage": 0.9595618345618345,
+            "high_wind_count": 432,
+            "high_wind_mae": 6.864293491398847,
+            "high_wind_bias": -6.863033749439098
+          },
+          "25-48": {
+            "mae": 2.9421291442974233,
+            "rmse": 3.8786624473020384,
+            "r2": 0.24615327218773242,
+            "bias": -0.053726340319719144,
+            "valid_count": 18937,
+            "coverage": 0.9693386568386568,
+            "high_wind_count": 1250,
+            "high_wind_mae": 7.7669050365448,
+            "high_wind_bias": -7.7668140209198
+          },
+          "49-72": {
+            "mae": 3.6768071072221624,
+            "rmse": 4.70037871619318,
+            "r2": 0.11916944817544617,
+            "bias": -0.3611472847816813,
+            "valid_count": 19148,
+            "coverage": 0.9801392301392301,
+            "high_wind_count": 2419,
+            "high_wind_mae": 7.986498033768779,
+            "high_wind_bias": -7.986498033768779
+          }
+        },
+        "valid_label_counts": {
+          "1-12": 9556,
+          "13-24": 9373,
+          "25-48": 18937,
+          "49-72": 19148
+        },
+        "best_epoch": 6,
+        "runtime_seconds": 47.246107000042684,
+        "checkpoint_path": "output_results/output/models/tuning/gru/gru_06/best.pt",
+        "checkpoint_sha256": "4659c5af076092d89bceb28ac8f5d357f4d6a55da45dd0c983008f839686c7a7",
+        "optimizer": "Adam",
+        "earlystop_score": 2.691394817922928,
+        "parameter_count": 13032,
+        "log_path": "output_results/output/models/tuning/gru/gru_06/training.csv",
+        "log_sha256": "4295b1548ad5d2d976816d267e5d48d3091d23abde52723fb4c9453eb7176082"
+      },
+      {
+        "candidate_id": "gru_07",
+        "config": {
+          "hidden_size_1": 32,
+          "hidden_size_2": 32,
+          "dropout": 0.2,
+          "learning_rate": 0.0003,
+          "batch_size": 64,
+          "candidate_id": "gru_07",
+          "seed": 42
+        },
+        "status": "completed",
+        "selection_score": 2.7374022226373214,
+        "band_metrics": {
+          "1-12": {
+            "mae": 1.958698583178163,
+            "rmse": 2.6685378341308503,
+            "r2": 0.6123668771951917,
+            "bias": 0.06960624329162572,
+            "valid_count": 9556,
+            "coverage": 0.9782964782964783,
+            "high_wind_count": 447,
+            "high_wind_mae": 4.653595836903958,
+            "high_wind_bias": -4.489667090260209
+          },
+          "13-24": {
+            "mae": 2.395238031944699,
+            "rmse": 3.2287445081400628,
+            "r2": 0.37337824486668103,
+            "bias": -0.5516993225441154,
+            "valid_count": 9373,
+            "coverage": 0.9595618345618345,
+            "high_wind_count": 432,
+            "high_wind_mae": 7.30526880423228,
+            "high_wind_bias": -7.30526880423228
+          },
+          "25-48": {
+            "mae": 2.9309708954647475,
+            "rmse": 3.873058031233891,
+            "r2": 0.24833021768857677,
+            "bias": -0.20226891065856287,
+            "valid_count": 18937,
+            "coverage": 0.9693386568386568,
+            "high_wind_count": 1250,
+            "high_wind_mae": 7.93507396774292,
+            "high_wind_bias": -7.93507396774292
+          },
+          "49-72": {
+            "mae": 3.6647013799616754,
+            "rmse": 4.679444844298382,
+            "r2": 0.12699781015496947,
+            "bias": -0.19970417769786483,
+            "valid_count": 19148,
+            "coverage": 0.9801392301392301,
+            "high_wind_count": 2419,
+            "high_wind_mae": 7.770230785880813,
+            "high_wind_bias": -7.770230785880813
+          }
+        },
+        "valid_label_counts": {
+          "1-12": 9556,
+          "13-24": 9373,
+          "25-48": 18937,
+          "49-72": 19148
+        },
+        "best_epoch": 4,
+        "runtime_seconds": 72.50560410006437,
+        "checkpoint_path": "output_results/output/models/tuning/gru/gru_07/best.pt",
+        "checkpoint_sha256": "be9c309af91d8e42f93b066e5fa4207c29eb3d24a69720760811cdb6734b22b4",
+        "optimizer": "Adam",
+        "earlystop_score": 2.683668995312821,
+        "parameter_count": 13032,
+        "log_path": "output_results/output/models/tuning/gru/gru_07/training.csv",
+        "log_sha256": "ec9be8dc79d8578501080f926a9e3a0bd945334e4840477a194fdf2a594dac31"
+      },
+      {
+        "candidate_id": "gru_08",
+        "config": {
+          "hidden_size_1": 96,
+          "hidden_size_2": 32,
+          "dropout": 0.3,
+          "learning_rate": 0.001,
+          "batch_size": 256,
+          "candidate_id": "gru_08",
+          "seed": 42
+        },
+        "status": "completed",
+        "selection_score": 2.758213280420085,
+        "band_metrics": {
+          "1-12": {
+            "mae": 2.028198537441316,
+            "rmse": 2.7390920058613837,
+            "r2": 0.5915984406207527,
+            "bias": 0.35020721787037135,
+            "valid_count": 9556,
+            "coverage": 0.9782964782964783,
+            "high_wind_count": 447,
+            "high_wind_mae": 4.612097171595699,
+            "high_wind_bias": -4.438449515058957
+          },
+          "13-24": {
+            "mae": 2.394087392340395,
+            "rmse": 3.249718442514567,
+            "r2": 0.3652107289030182,
+            "bias": -0.37659062920035896,
+            "valid_count": 9373,
+            "coverage": 0.9595618345618345,
+            "high_wind_count": 432,
+            "high_wind_mae": 7.041971100701226,
+            "high_wind_bias": -7.039554984481247
+          },
+          "25-48": {
+            "mae": 2.9556655128887126,
+            "rmse": 3.8960608014839138,
+            "r2": 0.23937510636138182,
+            "bias": 0.2933446326968146,
+            "valid_count": 18937,
+            "coverage": 0.9693386568386568,
+            "high_wind_count": 1250,
+            "high_wind_mae": 7.561951864624024,
+            "high_wind_bias": -7.56140803527832
+          },
+          "49-72": {
+            "mae": 3.654901679009915,
+            "rmse": 4.6758352833328845,
+            "r2": 0.12834409775383604,
+            "bias": -0.07910400403674021,
+            "valid_count": 19148,
+            "coverage": 0.9801392301392301,
+            "high_wind_count": 2419,
+            "high_wind_mae": 7.836994904434942,
+            "high_wind_bias": -7.836994904434942
+          }
+        },
+        "valid_label_counts": {
+          "1-12": 9556,
+          "13-24": 9373,
+          "25-48": 18937,
+          "49-72": 19148
+        },
+        "best_epoch": 1,
+        "runtime_seconds": 23.567429399932735,
+        "checkpoint_path": "output_results/output/models/tuning/gru/gru_08/best.pt",
+        "checkpoint_sha256": "07d38eb78bad0ebec5fc1361ad49c02fedd04a457d062befe0bdc16eebcfe3aa",
+        "optimizer": "Adam",
+        "earlystop_score": 2.70446407542077,
+        "parameter_count": 46248,
+        "log_path": "output_results/output/models/tuning/gru/gru_08/training.csv",
+        "log_sha256": "a0b5e13b23071a900c64e4fb7e227893965876b245d019fecd05b4ca257e3eb4"
+      }
+    ],
+    "lstm": [
+      {
+        "candidate_id": "lstm_01",
+        "config": {
+          "hidden_size_1": 96,
+          "hidden_size_2": 48,
+          "dropout": 0.2,
+          "learning_rate": 0.0005,
+          "batch_size": 64,
+          "candidate_id": "lstm_01",
+          "seed": 42
+        },
+        "status": "completed",
+        "selection_score": 2.818407658767326,
+        "band_metrics": {
+          "1-12": {
+            "mae": 2.063650804017068,
+            "rmse": 2.751343342183671,
+            "r2": 0.5879368954600744,
+            "bias": 0.5032194760016389,
+            "valid_count": 9556,
+            "coverage": 0.9782964782964783,
+            "high_wind_count": 447,
+            "high_wind_mae": 4.4902750277679235,
+            "high_wind_bias": -4.238090076702553
+          },
+          "13-24": {
+            "mae": 2.39952908764905,
+            "rmse": 3.2165758787779497,
+            "r2": 0.3780926215641438,
+            "bias": 0.1924546641727579,
+            "valid_count": 9373,
+            "coverage": 0.9595618345618345,
+            "high_wind_count": 432,
+            "high_wind_mae": 6.421968886145839,
+            "high_wind_bias": -6.378818620134283
+          },
+          "25-48": {
+            "mae": 3.0568593508364903,
+            "rmse": 3.988477017272387,
+            "r2": 0.2028624436657901,
+            "bias": 0.7051006127934764,
+            "valid_count": 18937,
+            "coverage": 0.9693386568386568,
+            "high_wind_count": 1250,
+            "high_wind_mae": 6.682127759552002,
+            "high_wind_bias": -6.653647422027588
+          },
+          "49-72": {
+            "mae": 3.753591392566696,
+            "rmse": 4.772711067096577,
+            "r2": 0.09185132231062976,
+            "bias": 0.22492444061998887,
+            "valid_count": 19148,
+            "coverage": 0.9801392301392301,
+            "high_wind_count": 2419,
+            "high_wind_mae": 7.04342599051114,
+            "high_wind_bias": -7.037835192907049
+          }
+        },
+        "valid_label_counts": {
+          "1-12": 9556,
+          "13-24": 9373,
+          "25-48": 18937,
+          "49-72": 19148
+        },
+        "best_epoch": 1,
+        "runtime_seconds": 62.432470400002785,
+        "checkpoint_path": "output_results/output/models/tuning/lstm/lstm_01/best.pt",
+        "checkpoint_sha256": "4a26b52331a24054b17bcd5cdb8e8bfef6a9bdd0c1c79db707c27a6007084706",
+        "optimizer": "Adam",
+        "earlystop_score": 2.788372725455704,
+        "parameter_count": 73416,
+        "log_path": "output_results/output/models/tuning/lstm/lstm_01/training.csv",
+        "log_sha256": "04bb88784876b31faee7acfac38df767a4189bce2d2229a499a6e7c1ba2e5fc9"
+      },
+      {
+        "candidate_id": "lstm_02",
+        "config": {
+          "hidden_size_1": 64,
+          "hidden_size_2": 16,
+          "dropout": 0.3,
+          "learning_rate": 0.0003,
+          "batch_size": 64,
+          "candidate_id": "lstm_02",
+          "seed": 42
+        },
+        "status": "completed",
+        "selection_score": 2.778280641009086,
+        "band_metrics": {
+          "1-12": {
+            "mae": 2.0426365041792667,
+            "rmse": 2.7541361116528735,
+            "r2": 0.5870999360720408,
+            "bias": 0.3793616194064371,
+            "valid_count": 9556,
+            "coverage": 0.9782964782964783,
+            "high_wind_count": 447,
+            "high_wind_mae": 4.795512262340093,
+            "high_wind_bias": -4.702894630048099
+          },
+          "13-24": {
+            "mae": 2.3833678005014605,
+            "rmse": 3.205885542839751,
+            "r2": 0.38221958826651115,
+            "bias": -0.08099098296121206,
+            "valid_count": 9373,
+            "coverage": 0.9595618345618345,
+            "high_wind_count": 432,
+            "high_wind_mae": 6.7158040293940795,
+            "high_wind_bias": -6.702144613972417
+          },
+          "25-48": {
+            "mae": 2.988600574854391,
+            "rmse": 3.9255072271388016,
+            "r2": 0.22783405175715665,
+            "bias": 0.2826837205128917,
+            "valid_count": 18937,
+            "coverage": 0.9693386568386568,
+            "high_wind_count": 1250,
+            "high_wind_mae": 7.523160739517212,
+            "high_wind_bias": -7.523160739517212
+          },
+          "49-72": {
+            "mae": 3.698517684501224,
+            "rmse": 4.735555508591905,
+            "r2": 0.10593615883429897,
+            "bias": -0.2925152296757982,
+            "valid_count": 19148,
+            "coverage": 0.9801392301392301,
+            "high_wind_count": 2419,
+            "high_wind_mae": 7.991173416782678,
+            "high_wind_bias": -7.991173416782678
+          }
+        },
+        "valid_label_counts": {
+          "1-12": 9556,
+          "13-24": 9373,
+          "25-48": 18937,
+          "49-72": 19148
+        },
+        "best_epoch": 2,
+        "runtime_seconds": 64.31839030003175,
+        "checkpoint_path": "output_results/output/models/tuning/lstm/lstm_02/best.pt",
+        "checkpoint_sha256": "2e276429ddd5a2f0a11dbf9f84d89280cb6343c1b633f9fb2db6333b77cfa5f8",
+        "optimizer": "Adam",
+        "earlystop_score": 2.732025481717585,
+        "parameter_count": 26184,
+        "log_path": "output_results/output/models/tuning/lstm/lstm_02/training.csv",
+        "log_sha256": "48f867222245288e456c27b2acae7c1358783e9bdbe0acc0b61831a97b9d505f"
+      },
+      {
+        "candidate_id": "lstm_03",
+        "config": {
+          "hidden_size_1": 96,
+          "hidden_size_2": 32,
+          "dropout": 0.3,
+          "learning_rate": 0.001,
+          "batch_size": 128,
+          "candidate_id": "lstm_03",
+          "seed": 42
+        },
+        "status": "completed",
+        "selection_score": 2.790453329086316,
+        "band_metrics": {
+          "1-12": {
+            "mae": 2.0582558531399897,
+            "rmse": 2.749103671874016,
+            "r2": 0.5886074841572495,
+            "bias": 0.6027701058214107,
+            "valid_count": 9556,
+            "coverage": 0.9782964782964783,
+            "high_wind_count": 447,
+            "high_wind_mae": 4.282369965674893,
+            "high_wind_bias": -4.114328147580959
+          },
+          "13-24": {
+            "mae": 2.3835194526252352,
+            "rmse": 3.2057701624311177,
+            "r2": 0.38226405552693765,
+            "bias": 0.2875809399865168,
+            "valid_count": 9373,
+            "coverage": 0.9595618345618345,
+            "high_wind_count": 432,
+            "high_wind_mae": 5.93740517894427,
+            "high_wind_bias": -5.902471479442385
+          },
+          "25-48": {
+            "mae": 3.032479053654842,
+            "rmse": 3.978528540746812,
+            "r2": 0.2068340919593038,
+            "bias": 0.6495717534824026,
+            "valid_count": 18937,
+            "coverage": 0.9693386568386568,
+            "high_wind_count": 1250,
+            "high_wind_mae": 6.652483227920532,
+            "high_wind_bias": -6.613909222793579
+          },
+          "49-72": {
+            "mae": 3.687558956925197,
+            "rmse": 4.717358917136255,
+            "r2": 0.11279392130576071,
+            "bias": 0.08190166529369972,
+            "valid_count": 19148,
+            "coverage": 0.9801392301392301,
+            "high_wind_count": 2419,
+            "high_wind_mae": 7.334843479241651,
+            "high_wind_bias": -7.3254960043561415
+          }
+        },
+        "valid_label_counts": {
+          "1-12": 9556,
+          "13-24": 9373,
+          "25-48": 18937,
+          "49-72": 19148
+        },
+        "best_epoch": 1,
+        "runtime_seconds": 34.223711199942045,
+        "checkpoint_path": "output_results/output/models/tuning/lstm/lstm_03/best.pt",
+        "checkpoint_sha256": "5922490a33ac7463424b425878d7bfb3bbe0c5b73eb77514b6b2fc0e937ea358",
+        "optimizer": "Adam",
+        "earlystop_score": 2.7254992611877276,
+        "parameter_count": 60872,
+        "log_path": "output_results/output/models/tuning/lstm/lstm_03/training.csv",
+        "log_sha256": "6f62a23217c3ebd40bfcd9f96aef5707d4847afa6c80fe5046c6948a18b67e7f"
+      },
+      {
+        "candidate_id": "lstm_04",
+        "config": {
+          "hidden_size_1": 32,
+          "hidden_size_2": 48,
+          "dropout": 0.2,
+          "learning_rate": 0.001,
+          "batch_size": 128,
+          "candidate_id": "lstm_04",
+          "seed": 42
+        },
+        "status": "completed",
+        "selection_score": 2.752477002015489,
+        "band_metrics": {
+          "1-12": {
+            "mae": 1.989515944623009,
+            "rmse": 2.6853465695142624,
+            "r2": 0.6074682072288256,
+            "bias": 0.1827127332216329,
+            "valid_count": 9556,
+            "coverage": 0.9782964782964783,
+            "high_wind_count": 447,
+            "high_wind_mae": 4.6825240698436765,
+            "high_wind_bias": -4.5517218640986705
+          },
+          "13-24": {
+            "mae": 2.382515624074917,
+            "rmse": 3.2028378102686874,
+            "r2": 0.383393637985164,
+            "bias": -0.19208951928909873,
+            "valid_count": 9373,
+            "coverage": 0.9595618345618345,
+            "high_wind_count": 432,
+            "high_wind_mae": 6.840935669563435,
+            "high_wind_bias": -6.8207138269035905
+          },
+          "25-48": {
+            "mae": 2.954813065961717,
+            "rmse": 3.9086086928984347,
+            "r2": 0.2344677866666769,
+            "bias": -0.03126680890641457,
+            "valid_count": 18937,
+            "coverage": 0.9693386568386568,
+            "high_wind_count": 1250,
+            "high_wind_mae": 7.6689935974121095,
+            "high_wind_bias": -7.657808255004883
+          },
+          "49-72": {
+            "mae": 3.683063373402312,
+            "rmse": 4.723651270795055,
+            "r2": 0.11042550382452054,
+            "bias": -0.2928224359994047,
+            "valid_count": 19148,
+            "coverage": 0.9801392301392301,
+            "high_wind_count": 2419,
+            "high_wind_mae": 7.800262965067895,
+            "high_wind_bias": -7.797401506874176
+          }
+        },
+        "valid_label_counts": {
+          "1-12": 9556,
+          "13-24": 9373,
+          "25-48": 18937,
+          "49-72": 19148
+        },
+        "best_epoch": 2,
+        "runtime_seconds": 36.69571859994903,
+        "checkpoint_path": "output_results/output/models/tuning/lstm/lstm_04/best.pt",
+        "checkpoint_sha256": "163d738f745f9bb9ce6eb4e71102e5d5ed2cd63081c245748b42e2f9108310d4",
+        "optimizer": "Adam",
+        "earlystop_score": 2.714909860882114,
+        "parameter_count": 25032,
+        "log_path": "output_results/output/models/tuning/lstm/lstm_04/training.csv",
+        "log_sha256": "fec104f9975f7ccbdd5f7117070111f721e6b45d922dbf57565c7fe782cd72c8"
+      },
+      {
+        "candidate_id": "lstm_05",
+        "config": {
+          "hidden_size_1": 32,
+          "hidden_size_2": 32,
+          "dropout": 0.3,
+          "learning_rate": 0.001,
+          "batch_size": 256,
+          "candidate_id": "lstm_05",
+          "seed": 42
+        },
+        "status": "completed",
+        "selection_score": 2.7648561220077585,
+        "band_metrics": {
+          "1-12": {
+            "mae": 2.033033059700207,
+            "rmse": 2.7434758474326455,
+            "r2": 0.590290123523592,
+            "bias": 0.44718209316961033,
+            "valid_count": 9556,
+            "coverage": 0.9782964782964783,
+            "high_wind_count": 447,
+            "high_wind_mae": 4.654786272070285,
+            "high_wind_bias": -4.540304109287475
+          },
+          "13-24": {
+            "mae": 2.357984663315088,
+            "rmse": 3.1897972376734667,
+            "r2": 0.3884045258074299,
+            "bias": -0.09243863015320873,
+            "valid_count": 9373,
+            "coverage": 0.9595618345618345,
+            "high_wind_count": 432,
+            "high_wind_mae": 6.594843100618433,
+            "high_wind_bias": -6.558732275609617
+          },
+          "25-48": {
+            "mae": 2.9643687042608593,
+            "rmse": 3.894304183416285,
+            "r2": 0.2400608380728907,
+            "bias": 0.2808343008842817,
+            "valid_count": 18937,
+            "coverage": 0.9693386568386568,
+            "high_wind_count": 1250,
+            "high_wind_mae": 7.330402025985718,
+            "high_wind_bias": -7.330402025985718
+          },
+          "49-72": {
+            "mae": 3.70403806075488,
+            "rmse": 4.731122446457312,
+            "r2": 0.10760928268183179,
+            "bias": -0.13875392846979476,
+            "valid_count": 19148,
+            "coverage": 0.9801392301392301,
+            "high_wind_count": 2419,
+            "high_wind_mae": 7.740035112656163,
+            "high_wind_bias": -7.740035112656163
+          }
+        },
+        "valid_label_counts": {
+          "1-12": 9556,
+          "13-24": 9373,
+          "25-48": 18937,
+          "49-72": 19148
+        },
+        "best_epoch": 2,
+        "runtime_seconds": 21.652909499942325,
+        "checkpoint_path": "output_results/output/models/tuning/lstm/lstm_05/best.pt",
+        "checkpoint_sha256": "7697a75426eb7b235077fd8c14e5d0793dd286ad5a46af6457aa92e656b057d6",
+        "optimizer": "Adam",
+        "earlystop_score": 2.726177559367699,
+        "parameter_count": 16584,
+        "log_path": "output_results/output/models/tuning/lstm/lstm_05/training.csv",
+        "log_sha256": "47492bcc18a26f3bbb5488bc00c1dd41d16ccf84e2f1fb48a55bb422a76f92ef"
+      },
+      {
+        "candidate_id": "lstm_06",
+        "config": {
+          "hidden_size_1": 32,
+          "hidden_size_2": 32,
+          "dropout": 0.2,
+          "learning_rate": 0.0005,
+          "batch_size": 256,
+          "candidate_id": "lstm_06",
+          "seed": 42
+        },
+        "status": "completed",
+        "selection_score": 2.768316743410297,
+        "band_metrics": {
+          "1-12": {
+            "mae": 2.0395230238484556,
+            "rmse": 2.7583247317776967,
+            "r2": 0.5858430652525295,
+            "bias": 0.4248860684235558,
+            "valid_count": 9556,
+            "coverage": 0.9782964782964783,
+            "high_wind_count": 447,
+            "high_wind_mae": 4.815030996164753,
+            "high_wind_bias": -4.722923543362543
+          },
+          "13-24": {
+            "mae": 2.372000297970468,
+            "rmse": 3.206411114454574,
+            "r2": 0.38201701430754664,
+            "bias": -0.1700433553835886,
+            "valid_count": 9373,
+            "coverage": 0.9595618345618345,
+            "high_wind_count": 432,
+            "high_wind_mae": 6.976129312206198,
+            "high_wind_bias": -6.97247839084378
+          },
+          "25-48": {
+            "mae": 2.9579602996569134,
+            "rmse": 3.887343934561105,
+            "r2": 0.24277487304248768,
+            "bias": 0.23965636975172108,
+            "valid_count": 18937,
+            "coverage": 0.9693386568386568,
+            "high_wind_count": 1250,
+            "high_wind_mae": 7.470071245574951,
+            "high_wind_bias": -7.470071245574951
+          },
+          "49-72": {
+            "mae": 3.70378335216535,
+            "rmse": 4.73037538261975,
+            "r2": 0.10789108481493115,
+            "bias": -0.13504297212342117,
+            "valid_count": 19148,
+            "coverage": 0.9801392301392301,
+            "high_wind_count": 2419,
+            "high_wind_mae": 7.7780806258376245,
+            "high_wind_bias": -7.7780806258376245
+          }
+        },
+        "valid_label_counts": {
+          "1-12": 9556,
+          "13-24": 9373,
+          "25-48": 18937,
+          "49-72": 19148
+        },
+        "best_epoch": 2,
+        "runtime_seconds": 21.382484600064345,
+        "checkpoint_path": "output_results/output/models/tuning/lstm/lstm_06/best.pt",
+        "checkpoint_sha256": "fffbca259f3d9759567b9a15126c35d8893ac297e0dc5c47b3e40e3472d92df8",
+        "optimizer": "Adam",
+        "earlystop_score": 2.7131968428645576,
+        "parameter_count": 16584,
+        "log_path": "output_results/output/models/tuning/lstm/lstm_06/training.csv",
+        "log_sha256": "fad31920b12199bbac6680a3463bf41bcf5ab1ebcf4cfff0f5dacfd950277bc2"
+      },
+      {
+        "candidate_id": "lstm_07",
+        "config": {
+          "hidden_size_1": 32,
+          "hidden_size_2": 32,
+          "dropout": 0.3,
+          "learning_rate": 0.0003,
+          "batch_size": 64,
+          "candidate_id": "lstm_07",
+          "seed": 42
+        },
+        "status": "completed",
+        "selection_score": 2.7641690606692704,
+        "band_metrics": {
+          "1-12": {
+            "mae": 2.0285771800265144,
+            "rmse": 2.740598823362341,
+            "r2": 0.591148980812399,
+            "bias": 0.38343678123534797,
+            "valid_count": 9556,
+            "coverage": 0.9782964782964783,
+            "high_wind_count": 447,
+            "high_wind_mae": 4.560546413097339,
+            "high_wind_bias": -4.417180625650974
+          },
+          "13-24": {
+            "mae": 2.374426494982178,
+            "rmse": 3.1991452352058976,
+            "r2": 0.3848145983356066,
+            "bias": -0.19367485540876975,
+            "valid_count": 9373,
+            "coverage": 0.9595618345618345,
+            "high_wind_count": 432,
+            "high_wind_mae": 6.676107705743225,
+            "high_wind_bias": -6.647545036342409
+          },
+          "25-48": {
+            "mae": 2.9564378259677646,
+            "rmse": 3.8907342751817002,
+            "r2": 0.24145347176592946,
+            "bias": 0.15779379949264014,
+            "valid_count": 18937,
+            "coverage": 0.9693386568386568,
+            "high_wind_count": 1250,
+            "high_wind_mae": 7.481644491195679,
+            "high_wind_bias": -7.48160934715271
+          },
+          "49-72": {
+            "mae": 3.6972347417006244,
+            "rmse": 4.732552085750185,
+            "r2": 0.10706988020086228,
+            "bias": -0.3411963053229758,
+            "valid_count": 19148,
+            "coverage": 0.9801392301392301,
+            "high_wind_count": 2419,
+            "high_wind_mae": 8.029239443226658,
+            "high_wind_bias": -8.029239443226658
+          }
+        },
+        "valid_label_counts": {
+          "1-12": 9556,
+          "13-24": 9373,
+          "25-48": 18937,
+          "49-72": 19148
+        },
+        "best_epoch": 2,
+        "runtime_seconds": 64.75158720009495,
+        "checkpoint_path": "output_results/output/models/tuning/lstm/lstm_07/best.pt",
+        "checkpoint_sha256": "e3788b59cb7eb6d79b55511b76b29da034642e7281dd1cbf709c478172dab296",
+        "optimizer": "Adam",
+        "earlystop_score": 2.713648035532759,
+        "parameter_count": 16584,
+        "log_path": "output_results/output/models/tuning/lstm/lstm_07/training.csv",
+        "log_sha256": "8e1b91f2c10c7574f61d2934e59b8e09dbdb71f8de91f5a4b73e4eed0f6ce928"
+      },
+      {
+        "candidate_id": "lstm_08",
+        "config": {
+          "hidden_size_1": 96,
+          "hidden_size_2": 32,
+          "dropout": 0.3,
+          "learning_rate": 0.0005,
+          "batch_size": 128,
+          "candidate_id": "lstm_08",
+          "seed": 42
+        },
+        "status": "completed",
+        "selection_score": 2.759786445739258,
+        "band_metrics": {
+          "1-12": {
+            "mae": 2.054223888685834,
+            "rmse": 2.7643447071648977,
+            "r2": 0.5840333180430299,
+            "bias": 0.522987333338048,
+            "valid_count": 9556,
+            "coverage": 0.9782964782964783,
+            "high_wind_count": 447,
+            "high_wind_mae": 4.419060181184636,
+            "high_wind_bias": -4.2161079093113845
+          },
+          "13-24": {
+            "mae": 2.3601058597538245,
+            "rmse": 3.196955770490307,
+            "r2": 0.38565636431967054,
+            "bias": 0.0713066318609233,
+            "valid_count": 9373,
+            "coverage": 0.9595618345618345,
+            "high_wind_count": 432,
+            "high_wind_mae": 6.3378532164626655,
+            "high_wind_bias": -6.293769082537404
+          },
+          "25-48": {
+            "mae": 2.9561987986576974,
+            "rmse": 3.8925164981598646,
+            "r2": 0.24075837999753735,
+            "bias": 0.3954122199323277,
+            "valid_count": 18937,
+            "coverage": 0.9693386568386568,
+            "high_wind_count": 1250,
+            "high_wind_mae": 7.186393474197388,
+            "high_wind_bias": -7.168134199905396
+          },
+          "49-72": {
+            "mae": 3.668617235859675,
+            "rmse": 4.693388043590773,
+            "r2": 0.12178754318914531,
+            "bias": -0.12690707657066747,
+            "valid_count": 19148,
+            "coverage": 0.9801392301392301,
+            "high_wind_count": 2419,
+            "high_wind_mae": 7.683602616332592,
+            "high_wind_bias": -7.683602616332592
+          }
+        },
+        "valid_label_counts": {
+          "1-12": 9556,
+          "13-24": 9373,
+          "25-48": 18937,
+          "49-72": 19148
+        },
+        "best_epoch": 1,
+        "runtime_seconds": 34.875094300019555,
+        "checkpoint_path": "output_results/output/models/tuning/lstm/lstm_08/best.pt",
+        "checkpoint_sha256": "7b9fdefa38e17b5ca26d5e1c9f9af95b20ee64b87e81399556e443b29a282964",
+        "optimizer": "Adam",
+        "earlystop_score": 2.7323082616502994,
+        "parameter_count": 60872,
+        "log_path": "output_results/output/models/tuning/lstm/lstm_08/training.csv",
+        "log_sha256": "abe0ed18ac00716229665bc19b7681953691f5cbb4d0d8421c3b4bc01c5949d2"
+      }
+    ],
+    "tcn": [
+      {
+        "candidate_id": "tcn_01",
+        "config": {
+          "channels": 32,
+          "kernel_size": 2,
+          "dilations": [
+            1,
+            2,
+            4,
+            8
+          ],
+          "dropout": 0.1,
+          "learning_rate": 0.0003,
+          "batch_size": 128,
+          "candidate_id": "tcn_01",
+          "seed": 42
+        },
+        "status": "completed",
+        "selection_score": 2.7329341301691694,
+        "band_metrics": {
+          "1-12": {
+            "mae": 1.9686466010857346,
+            "rmse": 2.6684351557695027,
+            "r2": 0.6123967068401869,
+            "bias": 0.04617603177453445,
+            "valid_count": 9556,
+            "coverage": 0.9782964782964783,
+            "high_wind_count": 447,
+            "high_wind_mae": 4.7815558350326235,
+            "high_wind_bias": -4.6483130508354575
+          },
+          "13-24": {
+            "mae": 2.373187308452382,
+            "rmse": 3.2113858624168707,
+            "r2": 0.3800979250921024,
+            "bias": -0.3948600639926068,
+            "valid_count": 9373,
+            "coverage": 0.9595618345618345,
+            "high_wind_count": 432,
+            "high_wind_mae": 7.315372773894557,
+            "high_wind_bias": -7.31249275693187
+          },
+          "25-48": {
+            "mae": 2.927042151099243,
+            "rmse": 3.8610530841659774,
+            "r2": 0.25298275366426926,
+            "bias": -0.20131429787667177,
+            "valid_count": 18937,
+            "coverage": 0.9693386568386568,
+            "high_wind_count": 1250,
+            "high_wind_mae": 7.782532120132446,
+            "high_wind_bias": -7.774843127822876
+          },
+          "49-72": {
+            "mae": 3.6628604600393175,
+            "rmse": 4.683647650912834,
+            "r2": 0.12542894582662567,
+            "bias": -0.21482811241576236,
+            "valid_count": 19148,
+            "coverage": 0.9801392301392301,
+            "high_wind_count": 2419,
+            "high_wind_mae": 7.748486137626682,
+            "high_wind_bias": -7.746801411824662
+          }
+        },
+        "valid_label_counts": {
+          "1-12": 9556,
+          "13-24": 9373,
+          "25-48": 18937,
+          "49-72": 19148
+        },
+        "best_epoch": 4,
+        "runtime_seconds": 72.99073169997428,
+        "checkpoint_path": "output_results/output/models/tuning/tcn/tcn_01/best.pt",
+        "checkpoint_sha256": "9428307b120456ddb1ae8439010d88f325883a7bcf22b2b2fd582ae52beecb9d",
+        "optimizer": "Adam",
+        "earlystop_score": 2.6839433430266895,
+        "parameter_count": 18312,
+        "log_path": "output_results/output/models/tuning/tcn/tcn_01/training.csv",
+        "log_sha256": "22a21445abfbe893f509106995b630c0dac1b430ef9400fe4da33c7bffab903a"
+      },
+      {
+        "candidate_id": "tcn_02",
+        "config": {
+          "channels": 32,
+          "kernel_size": 5,
+          "dilations": [
+            1,
+            2,
+            4,
+            8
+          ],
+          "dropout": 0.2,
+          "learning_rate": 0.0005,
+          "batch_size": 64,
+          "candidate_id": "tcn_02",
+          "seed": 42
+        },
+        "status": "completed",
+        "selection_score": 2.7581046709484776,
+        "band_metrics": {
+          "1-12": {
+            "mae": 2.0014731284213796,
+            "rmse": 2.6924485981970916,
+            "r2": 0.6053891768784665,
+            "bias": 0.3138652577366276,
+            "valid_count": 9556,
+            "coverage": 0.9782964782964783,
+            "high_wind_count": 447,
+            "high_wind_mae": 4.297693372039453,
+            "high_wind_bias": -4.088004583747062
+          },
+          "13-24": {
+            "mae": 2.3486419409325876,
+            "rmse": 3.1723273252625317,
+            "r2": 0.3950853647646171,
+            "bias": 0.0659488382708819,
+            "valid_count": 9373,
+            "coverage": 0.9595618345618345,
+            "high_wind_count": 432,
+            "high_wind_mae": 6.555324538990304,
+            "high_wind_bias": -6.554525978035397
+          },
+          "25-48": {
+            "mae": 2.9781149657064576,
+            "rmse": 3.905682416142119,
+            "r2": 0.23561362689920629,
+            "bias": 0.541349964672644,
+            "valid_count": 18937,
+            "coverage": 0.9693386568386568,
+            "high_wind_count": 1250,
+            "high_wind_mae": 6.771007394790649,
+            "high_wind_bias": -6.71916328163147
+          },
+          "49-72": {
+            "mae": 3.7041886487334863,
+            "rmse": 4.726442643415008,
+            "r2": 0.10937383110972276,
+            "bias": -0.11166781619119574,
+            "valid_count": 19148,
+            "coverage": 0.9801392301392301,
+            "high_wind_count": 2419,
+            "high_wind_mae": 7.522977611751485,
+            "high_wind_bias": -7.5111421405308105
+          }
+        },
+        "valid_label_counts": {
+          "1-12": 9556,
+          "13-24": 9373,
+          "25-48": 18937,
+          "49-72": 19148
+        },
+        "best_epoch": 1,
+        "runtime_seconds": 98.50189269997645,
+        "checkpoint_path": "output_results/output/models/tuning/tcn/tcn_02/best.pt",
+        "checkpoint_sha256": "5d35b30e4618c50458e1ffc8951f472259330228c10dd5c893a07620c57b4fe0",
+        "optimizer": "Adam",
+        "earlystop_score": 2.7584662414237577,
+        "parameter_count": 40872,
+        "log_path": "output_results/output/models/tuning/tcn/tcn_02/training.csv",
+        "log_sha256": "feffa39b1599d189b3b9e31b5ecddc3ee1b12818d10d8d9f31fda66191b0cacf"
+      },
+      {
+        "candidate_id": "tcn_03",
+        "config": {
+          "channels": 96,
+          "kernel_size": 3,
+          "dilations": [
+            1,
+            2,
+            4,
+            8
+          ],
+          "dropout": 0.3,
+          "learning_rate": 0.0003,
+          "batch_size": 256,
+          "candidate_id": "tcn_03",
+          "seed": 42
+        },
+        "status": "completed",
+        "selection_score": 2.7442369304167498,
+        "band_metrics": {
+          "1-12": {
+            "mae": 1.9976217028185532,
+            "rmse": 2.68453033366298,
+            "r2": 0.6077067982782061,
+            "bias": 0.3076422483963964,
+            "valid_count": 9556,
+            "coverage": 0.9782964782964783,
+            "high_wind_count": 447,
+            "high_wind_mae": 4.572705950512982,
+            "high_wind_bias": -4.410685320561898
+          },
+          "13-24": {
+            "mae": 2.3614392972457985,
+            "rmse": 3.1879869150209443,
+            "r2": 0.38909853290273466,
+            "bias": -0.15030034934267422,
+            "valid_count": 9373,
+            "coverage": 0.9595618345618345,
+            "high_wind_count": 432,
+            "high_wind_mae": 7.071965120456837,
+            "high_wind_bias": -7.071965120456837
+          },
+          "25-48": {
+            "mae": 2.9388530876188677,
+            "rmse": 3.8757936553255776,
+            "r2": 0.24726800165753793,
+            "bias": -0.057264674457091366,
+            "valid_count": 18937,
+            "coverage": 0.9693386568386568,
+            "high_wind_count": 1250,
+            "high_wind_mae": 7.822097326660156,
+            "high_wind_bias": -7.809080670166016
+          },
+          "49-72": {
+            "mae": 3.67903363398378,
+            "rmse": 4.717908941412394,
+            "r2": 0.11258702022475842,
+            "bias": -0.44307993801595874,
+            "valid_count": 19148,
+            "coverage": 0.9801392301392301,
+            "high_wind_count": 2419,
+            "high_wind_mae": 7.9895753369640845,
+            "high_wind_bias": -7.986513622145162
+          }
+        },
+        "valid_label_counts": {
+          "1-12": 9556,
+          "13-24": 9373,
+          "25-48": 18937,
+          "49-72": 19148
+        },
+        "best_epoch": 2,
+        "runtime_seconds": 45.00815439992584,
+        "checkpoint_path": "output_results/output/models/tuning/tcn/tcn_03/best.pt",
+        "checkpoint_sha256": "bce3c08af60c78c296eb6bda62e4e145d5220b7730043e56b6825ac09abc1880",
+        "optimizer": "Adam",
+        "earlystop_score": 2.719330815255207,
+        "parameter_count": 206376,
+        "log_path": "output_results/output/models/tuning/tcn/tcn_03/training.csv",
+        "log_sha256": "db39eb97ee1b6b5740b95de087a2b7b227720bc26087fd78d545fedaf7587b38"
+      },
+      {
+        "candidate_id": "tcn_04",
+        "config": {
+          "channels": 32,
+          "kernel_size": 5,
+          "dilations": [
+            1,
+            2,
+            4
+          ],
+          "dropout": 0.3,
+          "learning_rate": 0.0003,
+          "batch_size": 64,
+          "candidate_id": "tcn_04",
+          "seed": 42
+        },
+        "status": "completed",
+        "selection_score": 2.7492153367345242,
+        "band_metrics": {
+          "1-12": {
+            "mae": 1.9842926670488028,
+            "rmse": 2.6794497161738473,
+            "r2": 0.6091902649838348,
+            "bias": 0.12893854309296,
+            "valid_count": 9556,
+            "coverage": 0.9782964782964783,
+            "high_wind_count": 447,
+            "high_wind_mae": 4.595974577619992,
+            "high_wind_bias": -4.485518004270208
+          },
+          "13-24": {
+            "mae": 2.367681957850471,
+            "rmse": 3.202152718422682,
+            "r2": 0.3836573958376762,
+            "bias": -0.24662464618631988,
+            "valid_count": 9373,
+            "coverage": 0.9595618345618345,
+            "high_wind_count": 432,
+            "high_wind_mae": 6.945137549329687,
+            "high_wind_bias": -6.942489601947643
+          },
+          "25-48": {
+            "mae": 2.945846225238749,
+            "rmse": 3.8861727214852015,
+            "r2": 0.24323109116094577,
+            "bias": -0.054734769048538204,
+            "valid_count": 18937,
+            "coverage": 0.9693386568386568,
+            "high_wind_count": 1250,
+            "high_wind_mae": 7.819537969589233,
+            "high_wind_bias": -7.809520815658569
+          },
+          "49-72": {
+            "mae": 3.6990404968000736,
+            "rmse": 4.7341478429943,
+            "r2": 0.10646760899053154,
+            "bias": -0.42399736277016664,
+            "valid_count": 19148,
+            "coverage": 0.9801392301392301,
+            "high_wind_count": 2419,
+            "high_wind_mae": 8.06766536364924,
+            "high_wind_bias": -8.0649759658066
+          }
+        },
+        "valid_label_counts": {
+          "1-12": 9556,
+          "13-24": 9373,
+          "25-48": 18937,
+          "49-72": 19148
+        },
+        "best_epoch": 2,
+        "runtime_seconds": 92.97490519995335,
+        "checkpoint_path": "output_results/output/models/tuning/tcn/tcn_04/best.pt",
+        "checkpoint_sha256": "6ca3769509ea18c5c260b71044f7d458c4691e50f6e01884ba7c46d45a3be3f6",
+        "optimizer": "Adam",
+        "earlystop_score": 2.7024069799201853,
+        "parameter_count": 30504,
+        "log_path": "output_results/output/models/tuning/tcn/tcn_04/training.csv",
+        "log_sha256": "0c5b1b4b8821cf9b2d4cf5500cb43011bbda5c02d7e4a659561af4ab58450adc"
+      },
+      {
+        "candidate_id": "tcn_05",
+        "config": {
+          "channels": 32,
+          "kernel_size": 2,
+          "dilations": [
+            1,
+            2,
+            4
+          ],
+          "dropout": 0.3,
+          "learning_rate": 0.0003,
+          "batch_size": 64,
+          "candidate_id": "tcn_05",
+          "seed": 42
+        },
+        "status": "completed",
+        "selection_score": 2.7695847310261943,
+        "band_metrics": {
+          "1-12": {
+            "mae": 2.0318113916236618,
+            "rmse": 2.7450880090458933,
+            "r2": 0.5898084625621159,
+            "bias": 0.1552955763965733,
+            "valid_count": 9556,
+            "coverage": 0.9782964782964783,
+            "high_wind_count": 447,
+            "high_wind_mae": 4.574396949486444,
+            "high_wind_bias": -4.358743476654326
+          },
+          "13-24": {
+            "mae": 2.4166288399256293,
+            "rmse": 3.2582849383725936,
+            "r2": 0.36185961579265424,
+            "bias": -0.27583537116498913,
+            "valid_count": 9373,
+            "coverage": 0.9595618345618345,
+            "high_wind_count": 432,
+            "high_wind_mae": 7.18007085941456,
+            "high_wind_bias": -7.179599355768274
+          },
+          "25-48": {
+            "mae": 2.952611298900273,
+            "rmse": 3.888615136147994,
+            "r2": 0.24227955120476508,
+            "bias": -0.12831326712460125,
+            "valid_count": 18937,
+            "coverage": 0.9693386568386568,
+            "high_wind_count": 1250,
+            "high_wind_mae": 7.859959627532959,
+            "high_wind_bias": -7.8516246086120605
+          },
+          "49-72": {
+            "mae": 3.677287393655213,
+            "rmse": 4.710947763680695,
+            "r2": 0.11520380753785076,
+            "bias": -0.2724645855483068,
+            "valid_count": 19148,
+            "coverage": 0.9801392301392301,
+            "high_wind_count": 2419,
+            "high_wind_mae": 7.834779336660447,
+            "high_wind_bias": -7.8318967359920535
+          }
+        },
+        "valid_label_counts": {
+          "1-12": 9556,
+          "13-24": 9373,
+          "25-48": 18937,
+          "49-72": 19148
+        },
+        "best_epoch": 4,
+        "runtime_seconds": 107.36495219997596,
+        "checkpoint_path": "output_results/output/models/tuning/tcn/tcn_05/best.pt",
+        "checkpoint_sha256": "4c3e2e045f2aa6d727b60efb729777ed460b4f3684b0d7edd9fdfe6c67567181",
+        "optimizer": "Adam",
+        "earlystop_score": 2.690175032023161,
+        "parameter_count": 14088,
+        "log_path": "output_results/output/models/tuning/tcn/tcn_05/training.csv",
+        "log_sha256": "f0109357b2ad0ec71a7181a46cf7a459be8afd8faea742581d812770f522c887"
+      },
+      {
+        "candidate_id": "tcn_06",
+        "config": {
+          "channels": 32,
+          "kernel_size": 2,
+          "dilations": [
+            1,
+            2,
+            4
+          ],
+          "dropout": 0.1,
+          "learning_rate": 0.0003,
+          "batch_size": 128,
+          "candidate_id": "tcn_06",
+          "seed": 42
+        },
+        "status": "completed",
+        "selection_score": 2.7498607916049287,
+        "band_metrics": {
+          "1-12": {
+            "mae": 2.0108518686290564,
+            "rmse": 2.7157687236530688,
+            "r2": 0.5985238824374962,
+            "bias": 0.09335512763638534,
+            "valid_count": 9556,
+            "coverage": 0.9782964782964783,
+            "high_wind_count": 447,
+            "high_wind_mae": 4.6858290249869325,
+            "high_wind_bias": -4.571707560178684
+          },
+          "13-24": {
+            "mae": 2.384854445166971,
+            "rmse": 3.229072235222596,
+            "r2": 0.37325103050115105,
+            "bias": -0.30572943731698893,
+            "valid_count": 9373,
+            "coverage": 0.9595618345618345,
+            "high_wind_count": 432,
+            "high_wind_mae": 7.292575280975412,
+            "high_wind_bias": -7.292575280975412
+          },
+          "25-48": {
+            "mae": 2.9401952111054395,
+            "rmse": 3.8790629834546753,
+            "r2": 0.24599756982257948,
+            "bias": -0.17493962254513906,
+            "valid_count": 18937,
+            "coverage": 0.9693386568386568,
+            "high_wind_count": 1250,
+            "high_wind_mae": 7.895338796997071,
+            "high_wind_bias": -7.8826990234375
+          },
+          "49-72": {
+            "mae": 3.6635416415182465,
+            "rmse": 4.693466847332515,
+            "r2": 0.12175805190992472,
+            "bias": -0.25675035011103436,
+            "valid_count": 19148,
+            "coverage": 0.9801392301392301,
+            "high_wind_count": 2419,
+            "high_wind_mae": 7.790870195383275,
+            "high_wind_bias": -7.784661713293043
+          }
+        },
+        "valid_label_counts": {
+          "1-12": 9556,
+          "13-24": 9373,
+          "25-48": 18937,
+          "49-72": 19148
+        },
+        "best_epoch": 4,
+        "runtime_seconds": 60.65000480005983,
+        "checkpoint_path": "output_results/output/models/tuning/tcn/tcn_06/best.pt",
+        "checkpoint_sha256": "54df47d66c20190bacb97f07aab3193ae190e9a6722915961e529c3595ab343a",
+        "optimizer": "Adam",
+        "earlystop_score": 2.693776931917907,
+        "parameter_count": 14088,
+        "log_path": "output_results/output/models/tuning/tcn/tcn_06/training.csv",
+        "log_sha256": "cdfd13150997bb8a1c7d56848e7a6f50e265e71104328e106181ae00766bdd74"
+      },
+      {
+        "candidate_id": "tcn_07",
+        "config": {
+          "channels": 96,
+          "kernel_size": 2,
+          "dilations": [
+            1,
+            2,
+            4
+          ],
+          "dropout": 0.2,
+          "learning_rate": 0.0003,
+          "batch_size": 256,
+          "candidate_id": "tcn_07",
+          "seed": 42
+        },
+        "status": "completed",
+        "selection_score": 2.7443407134577193,
+        "band_metrics": {
+          "1-12": {
+            "mae": 1.9940416023490717,
+            "rmse": 2.6902468805636235,
+            "r2": 0.6060342895643445,
+            "bias": 0.22936629440655715,
+            "valid_count": 9556,
+            "coverage": 0.9782964782964783,
+            "high_wind_count": 447,
+            "high_wind_mae": 4.549250417107704,
+            "high_wind_bias": -4.339582084809374
+          },
+          "13-24": {
+            "mae": 2.3820425954074143,
+            "rmse": 3.2221907101370233,
+            "r2": 0.3759195325996242,
+            "bias": -0.23144588558978846,
+            "valid_count": 9373,
+            "coverage": 0.9595618345618345,
+            "high_wind_count": 432,
+            "high_wind_mae": 7.223569941741449,
+            "high_wind_bias": -7.222667209528111
+          },
+          "25-48": {
+            "mae": 2.920603340112868,
+            "rmse": 3.86954234586557,
+            "r2": 0.2496942225843477,
+            "bias": -0.16789538483751382,
+            "valid_count": 18937,
+            "coverage": 0.9693386568386568,
+            "high_wind_count": 1250,
+            "high_wind_mae": 7.890651828384399,
+            "high_wind_bias": -7.872456464004516
+          },
+          "49-72": {
+            "mae": 3.680675315961525,
+            "rmse": 4.709464039712943,
+            "r2": 0.11576105701269945,
+            "bias": -0.36112252065177647,
+            "valid_count": 19148,
+            "coverage": 0.9801392301392301,
+            "high_wind_count": 2419,
+            "high_wind_mae": 7.842674636998518,
+            "high_wind_bias": -7.84072205447717
+          }
+        },
+        "valid_label_counts": {
+          "1-12": 9556,
+          "13-24": 9373,
+          "25-48": 18937,
+          "49-72": 19148
+        },
+        "best_epoch": 3,
+        "runtime_seconds": 36.279450099915266,
+        "checkpoint_path": "output_results/output/models/tuning/tcn/tcn_07/best.pt",
+        "checkpoint_sha256": "3afa1e1a369ee09b93b465c4ffc7b23daa875403b383d6969defcbc038e0c016",
+        "optimizer": "Adam",
+        "earlystop_score": 2.6683377249516633,
+        "parameter_count": 103560,
+        "log_path": "output_results/output/models/tuning/tcn/tcn_07/training.csv",
+        "log_sha256": "b3318d5e74a9ef69f1f33816aee1e87fb7fb0d4bcf87c8d4a09e735fe7404492"
+      },
+      {
+        "candidate_id": "tcn_08",
+        "config": {
+          "channels": 64,
+          "kernel_size": 3,
+          "dilations": [
+            1,
+            2,
+            4,
+            8
+          ],
+          "dropout": 0.3,
+          "learning_rate": 0.001,
+          "batch_size": 256,
+          "candidate_id": "tcn_08",
+          "seed": 42
+        },
+        "status": "completed",
+        "selection_score": 2.7560423484391747,
+        "band_metrics": {
+          "1-12": {
+            "mae": 2.0234006797483945,
+            "rmse": 2.7188644399304915,
+            "r2": 0.5976080721110855,
+            "bias": 0.3658115071400083,
+            "valid_count": 9556,
+            "coverage": 0.9782964782964783,
+            "high_wind_count": 447,
+            "high_wind_mae": 4.502336569280432,
+            "high_wind_bias": -4.314891297811896
+          },
+          "13-24": {
+            "mae": 2.3672864184516427,
+            "rmse": 3.197581441517853,
+            "r2": 0.385415876396596,
+            "bias": -0.07365322606509897,
+            "valid_count": 9373,
+            "coverage": 0.9595618345618345,
+            "high_wind_count": 432,
+            "high_wind_mae": 6.882954482679014,
+            "high_wind_bias": -6.8793854536833585
+          },
+          "25-48": {
+            "mae": 2.9591912000013227,
+            "rmse": 3.892075367827679,
+            "r2": 0.2409304566117637,
+            "bias": 0.4548932023276785,
+            "valid_count": 18937,
+            "coverage": 0.9693386568386568,
+            "high_wind_count": 1250,
+            "high_wind_mae": 7.234766869354248,
+            "high_wind_bias": -7.191323494720459
+          },
+          "49-72": {
+            "mae": 3.674291095555339,
+            "rmse": 4.695554110773326,
+            "r2": 0.12097674036338735,
+            "bias": -0.038209137424487324,
+            "valid_count": 19148,
+            "coverage": 0.9801392301392301,
+            "high_wind_count": 2419,
+            "high_wind_mae": 7.617407872687691,
+            "high_wind_bias": -7.607481549425823
+          }
+        },
+        "valid_label_counts": {
+          "1-12": 9556,
+          "13-24": 9373,
+          "25-48": 18937,
+          "49-72": 19148
+        },
+        "best_epoch": 1,
+        "runtime_seconds": 31.190067799994722,
+        "checkpoint_path": "output_results/output/models/tuning/tcn/tcn_08/best.pt",
+        "checkpoint_sha256": "258ec1b5a566ad68df7e5d9187276de0f570908b19e2449bd4fc281397aa3709",
+        "optimizer": "Adam",
+        "earlystop_score": 2.715355430472594,
+        "parameter_count": 94600,
+        "log_path": "output_results/output/models/tuning/tcn/tcn_08/training.csv",
+        "log_sha256": "c094609b801cb4e0e1cb45dc83b703426c1a26b60311d8cf9fa52e304edda232"
+      }
+    ],
+    "transformer": [
+      {
+        "candidate_id": "transformer_01",
+        "config": {
+          "d_model": 32,
+          "nhead": 8,
+          "num_layers": 2,
+          "dim_feedforward": 64,
+          "dropout": 0.1,
+          "learning_rate": 0.0003,
+          "weight_decay": 1e-05,
+          "batch_size": 64,
+          "candidate_id": "transformer_01",
+          "seed": 42
+        },
+        "status": "completed",
+        "selection_score": 2.752608057578926,
+        "band_metrics": {
+          "1-12": {
+            "mae": 2.0097632182597516,
+            "rmse": 2.694970219442081,
+            "r2": 0.6046496827253784,
+            "bias": 0.30739946303481386,
+            "valid_count": 9556,
+            "coverage": 0.9782964782964783,
+            "high_wind_count": 447,
+            "high_wind_mae": 4.205147066905728,
+            "high_wind_bias": -3.9817451075952857
+          },
+          "13-24": {
+            "mae": 2.371522041645577,
+            "rmse": 3.1689380285050373,
+            "r2": 0.39637724909542627,
+            "bias": -0.4053354236851453,
+            "valid_count": 9373,
+            "coverage": 0.9595618345618345,
+            "high_wind_count": 432,
+            "high_wind_mae": 6.748696050158253,
+            "high_wind_bias": -6.740450520206381
+          },
+          "25-48": {
+            "mae": 2.939738305146197,
+            "rmse": 3.867113403627773,
+            "r2": 0.2506358726546969,
+            "bias": 0.19920926991225157,
+            "valid_count": 18937,
+            "coverage": 0.9693386568386568,
+            "high_wind_count": 1250,
+            "high_wind_mae": 7.354696142578125,
+            "high_wind_bias": -7.354696142578125
+          },
+          "49-72": {
+            "mae": 3.689408665264178,
+            "rmse": 4.710208249297858,
+            "r2": 0.11548157251687197,
+            "bias": -0.16967676399096282,
+            "valid_count": 19148,
+            "coverage": 0.9801392301392301,
+            "high_wind_count": 2419,
+            "high_wind_mae": 7.744450146129871,
+            "high_wind_bias": -7.744450146129871
+          }
+        },
+        "valid_label_counts": {
+          "1-12": 9556,
+          "13-24": 9373,
+          "25-48": 18937,
+          "49-72": 19148
+        },
+        "best_epoch": 2,
+        "runtime_seconds": 121.88421279995237,
+        "checkpoint_path": "output_results/output/models/tuning/transformer/transformer_01/best.pt",
+        "checkpoint_sha256": "a26ea4926a2248a31124a09700b232a546282d7fae9e84c3f721b0bbf3979268",
+        "optimizer": "AdamW",
+        "earlystop_score": 2.74100784141329,
+        "parameter_count": 22152,
+        "log_path": "output_results/output/models/tuning/transformer/transformer_01/training.csv",
+        "log_sha256": "58a2ddc67bf34ff3219623c29e299afe593258d6509a32ee621ccee2a221e498"
+      },
+      {
+        "candidate_id": "transformer_02",
+        "config": {
+          "d_model": 32,
+          "nhead": 4,
+          "num_layers": 1,
+          "dim_feedforward": 192,
+          "dropout": 0.1,
+          "learning_rate": 0.0003,
+          "weight_decay": 1e-05,
+          "batch_size": 256,
+          "candidate_id": "transformer_02",
+          "seed": 42
+        },
+        "status": "completed",
+        "selection_score": 2.7771893820010103,
+        "band_metrics": {
+          "1-12": {
+            "mae": 2.055381450906564,
+            "rmse": 2.751288626958888,
+            "r2": 0.5879532844732955,
+            "bias": 0.33717931354829284,
+            "valid_count": 9556,
+            "coverage": 0.9782964782964783,
+            "high_wind_count": 447,
+            "high_wind_mae": 4.249747459787117,
+            "high_wind_bias": -3.8893370297664496
+          },
+          "13-24": {
+            "mae": 2.399469588770246,
+            "rmse": 3.199615972356297,
+            "r2": 0.38463354251756043,
+            "bias": -0.011617132455705134,
+            "valid_count": 9373,
+            "coverage": 0.9595618345618345,
+            "high_wind_count": 432,
+            "high_wind_mae": 6.6876033103024515,
+            "high_wind_bias": -6.686501719333507
+          },
+          "25-48": {
+            "mae": 2.971562726196621,
+            "rmse": 3.898143273401395,
+            "r2": 0.23856177033522963,
+            "bias": 0.4743294411452914,
+            "valid_count": 18937,
+            "coverage": 0.9693386568386568,
+            "high_wind_count": 1250,
+            "high_wind_mae": 6.992743769836426,
+            "high_wind_bias": -6.992743769836426
+          },
+          "49-72": {
+            "mae": 3.6823437621306097,
+            "rmse": 4.689587960085404,
+            "r2": 0.12320908753902493,
+            "bias": 0.19772632704265236,
+            "valid_count": 19148,
+            "coverage": 0.9801392301392301,
+            "high_wind_count": 2419,
+            "high_wind_mae": 7.214574530776151,
+            "high_wind_bias": -7.214564993244501
+          }
+        },
+        "valid_label_counts": {
+          "1-12": 9556,
+          "13-24": 9373,
+          "25-48": 18937,
+          "49-72": 19148
+        },
+        "best_epoch": 8,
+        "runtime_seconds": 52.56078569998499,
+        "checkpoint_path": "output_results/output/models/tuning/transformer/transformer_02/best.pt",
+        "checkpoint_sha256": "cb1a67298ec963aca59e001f986cbfa67e4be4c959b5156a225987b65d44ecee",
+        "optimizer": "AdamW",
+        "earlystop_score": 2.725220703417565,
+        "parameter_count": 21928,
+        "log_path": "output_results/output/models/tuning/transformer/transformer_02/training.csv",
+        "log_sha256": "204fea6cdde0955f0edc5a799afe2751adc963e0e0e0149ab7e5a15da4c3fcc4"
+      },
+      {
+        "candidate_id": "transformer_03",
+        "config": {
+          "d_model": 96,
+          "nhead": 4,
+          "num_layers": 2,
+          "dim_feedforward": 192,
+          "dropout": 0.2,
+          "learning_rate": 0.0001,
+          "weight_decay": 0.0001,
+          "batch_size": 128,
+          "candidate_id": "transformer_03",
+          "seed": 42
+        },
+        "status": "completed",
+        "selection_score": 2.8080433649942473,
+        "band_metrics": {
+          "1-12": {
+            "mae": 2.0888165039415387,
+            "rmse": 2.791523791231985,
+            "r2": 0.5758135241933482,
+            "bias": 0.6236524354368636,
+            "valid_count": 9556,
+            "coverage": 0.9782964782964783,
+            "high_wind_count": 447,
+            "high_wind_mae": 3.918551488744066,
+            "high_wind_bias": -3.4354524409744296
+          },
+          "13-24": {
+            "mae": 2.4109969139607856,
+            "rmse": 3.240022977584834,
+            "r2": 0.3689928387690353,
+            "bias": -0.33273624750640163,
+            "valid_count": 9373,
+            "coverage": 0.9595618345618345,
+            "high_wind_count": 432,
+            "high_wind_mae": 6.824581809617855,
+            "high_wind_bias": -6.823690503835678
+          },
+          "25-48": {
+            "mae": 3.011998819676625,
+            "rmse": 3.9705044929952025,
+            "r2": 0.21003024001895532,
+            "bias": 0.40010548212047664,
+            "valid_count": 18937,
+            "coverage": 0.9693386568386568,
+            "high_wind_count": 1250,
+            "high_wind_mae": 7.124335223770141,
+            "high_wind_bias": -7.121589273452758
+          },
+          "49-72": {
+            "mae": 3.7203612223980396,
+            "rmse": 4.733229849404054,
+            "r2": 0.10681410323077978,
+            "bias": 0.13237248777919855,
+            "valid_count": 19148,
+            "coverage": 0.9801392301392301,
+            "high_wind_count": 2419,
+            "high_wind_mae": 7.330268686593392,
+            "high_wind_bias": -7.3297719086138065
+          }
+        },
+        "valid_label_counts": {
+          "1-12": 9556,
+          "13-24": 9373,
+          "25-48": 18937,
+          "49-72": 19148
+        },
+        "best_epoch": 3,
+        "runtime_seconds": 86.28448869998101,
+        "checkpoint_path": "output_results/output/models/tuning/transformer/transformer_03/best.pt",
+        "checkpoint_sha256": "4eeef141104db9c2d75a176bd7300e8e786f19cb2db46fffc4be56af5949f448",
+        "optimizer": "AdamW",
+        "earlystop_score": 2.7766366654113592,
+        "parameter_count": 164616,
+        "log_path": "output_results/output/models/tuning/transformer/transformer_03/training.csv",
+        "log_sha256": "40fccd200e6377101dca0f65eabd2d628de37ac6b7d6991009289502447c86b5"
+      },
+      {
+        "candidate_id": "transformer_04",
+        "config": {
+          "d_model": 96,
+          "nhead": 8,
+          "num_layers": 2,
+          "dim_feedforward": 192,
+          "dropout": 0.1,
+          "learning_rate": 0.0003,
+          "weight_decay": 1e-06,
+          "batch_size": 128,
+          "candidate_id": "transformer_04",
+          "seed": 42
+        },
+        "status": "completed",
+        "selection_score": 2.8006850918679786,
+        "band_metrics": {
+          "1-12": {
+            "mae": 2.0412453827173356,
+            "rmse": 2.7499274305327663,
+            "r2": 0.5883609027541378,
+            "bias": 0.542550809466225,
+            "valid_count": 9556,
+            "coverage": 0.9782964782964783,
+            "high_wind_count": 447,
+            "high_wind_mae": 4.154596742634272,
+            "high_wind_bias": -3.8395350667454253
+          },
+          "13-24": {
+            "mae": 2.390334860690691,
+            "rmse": 3.1968059246251292,
+            "r2": 0.38571395329042646,
+            "bias": -0.05626158295605667,
+            "valid_count": 9373,
+            "coverage": 0.9595618345618345,
+            "high_wind_count": 432,
+            "high_wind_mae": 6.469874051985918,
+            "high_wind_bias": -6.4670344690481825
+          },
+          "25-48": {
+            "mae": 3.0608001998203975,
+            "rmse": 4.005821849353861,
+            "r2": 0.1959142876243889,
+            "bias": 0.8942823394674267,
+            "valid_count": 18937,
+            "coverage": 0.9693386568386568,
+            "high_wind_count": 1250,
+            "high_wind_mae": 6.4994988452911375,
+            "high_wind_bias": -6.495296770095825
+          },
+          "49-72": {
+            "mae": 3.710359924243491,
+            "rmse": 4.715828803873456,
+            "r2": 0.11336937280287596,
+            "bias": 0.34070206101861605,
+            "valid_count": 19148,
+            "coverage": 0.9801392301392301,
+            "high_wind_count": 2419,
+            "high_wind_mae": 7.160769063611324,
+            "high_wind_bias": -7.160626555731002
+          }
+        },
+        "valid_label_counts": {
+          "1-12": 9556,
+          "13-24": 9373,
+          "25-48": 18937,
+          "49-72": 19148
+        },
+        "best_epoch": 1,
+        "runtime_seconds": 96.86019399994984,
+        "checkpoint_path": "output_results/output/models/tuning/transformer/transformer_04/best.pt",
+        "checkpoint_sha256": "d09a81198531acc5c8fb4dcd39ad1899ef29aa3ec8d366c918d54d0ecc495fc8",
+        "optimizer": "AdamW",
+        "earlystop_score": 2.773500411779578,
+        "parameter_count": 164616,
+        "log_path": "output_results/output/models/tuning/transformer/transformer_04/training.csv",
+        "log_sha256": "22e71a3f0b4f9c5bc235b461f24f7d08eed6ad88d6ed4fc61feed18bfb575063"
+      },
+      {
+        "candidate_id": "transformer_05",
+        "config": {
+          "d_model": 96,
+          "nhead": 4,
+          "num_layers": 3,
+          "dim_feedforward": 128,
+          "dropout": 0.1,
+          "learning_rate": 0.0001,
+          "weight_decay": 0.0001,
+          "batch_size": 64,
+          "candidate_id": "transformer_05",
+          "seed": 42
+        },
+        "status": "completed",
+        "selection_score": 2.7910468302368927,
+        "band_metrics": {
+          "1-12": {
+            "mae": 2.0050575667317814,
+            "rmse": 2.700942096425278,
+            "r2": 0.6028956007432387,
+            "bias": 0.23396494060243309,
+            "valid_count": 9556,
+            "coverage": 0.9782964782964783,
+            "high_wind_count": 447,
+            "high_wind_mae": 4.120204690852154,
+            "high_wind_bias": -3.77630875094625
+          },
+          "13-24": {
+            "mae": 2.410356196779255,
+            "rmse": 3.2017576494809736,
+            "r2": 0.3838094702831306,
+            "bias": -0.3056445585731304,
+            "valid_count": 9373,
+            "coverage": 0.9595618345618345,
+            "high_wind_count": 432,
+            "high_wind_mae": 6.506773745572126,
+            "high_wind_bias": -6.502825807642053
+          },
+          "25-48": {
+            "mae": 3.008598814822933,
+            "rmse": 3.9462418007753346,
+            "r2": 0.21965533003303805,
+            "bias": 0.37187579209810706,
+            "valid_count": 18937,
+            "coverage": 0.9693386568386568,
+            "high_wind_count": 1250,
+            "high_wind_mae": 6.988555846786499,
+            "high_wind_bias": -6.985292803573609
+          },
+          "49-72": {
+            "mae": 3.740174742613602,
+            "rmse": 4.750525732483547,
+            "r2": 0.10027452467322606,
+            "bias": 0.053769122391273017,
+            "valid_count": 19148,
+            "coverage": 0.9801392301392301,
+            "high_wind_count": 2419,
+            "high_wind_mae": 7.347160463147835,
+            "high_wind_bias": -7.346603301301777
+          }
+        },
+        "valid_label_counts": {
+          "1-12": 9556,
+          "13-24": 9373,
+          "25-48": 18937,
+          "49-72": 19148
+        },
+        "best_epoch": 2,
+        "runtime_seconds": 139.53724610002246,
+        "checkpoint_path": "output_results/output/models/tuning/transformer/transformer_05/best.pt",
+        "checkpoint_sha256": "1f69e420fc347863c623b88fa48c9a6bc5b52dfb9aa851f9f6adf3b28f034a9a",
+        "optimizer": "AdamW",
+        "earlystop_score": 2.7350573426974627,
+        "parameter_count": 202344,
+        "log_path": "output_results/output/models/tuning/transformer/transformer_05/training.csv",
+        "log_sha256": "20c9197b9299a5be6a9ffa88174384304d25e95aa778aca51e5170115cf2f98e"
+      },
+      {
+        "candidate_id": "transformer_06",
+        "config": {
+          "d_model": 96,
+          "nhead": 2,
+          "num_layers": 1,
+          "dim_feedforward": 128,
+          "dropout": 0.2,
+          "learning_rate": 0.0003,
+          "weight_decay": 0.0001,
+          "batch_size": 128,
+          "candidate_id": "transformer_06",
+          "seed": 42
+        },
+        "status": "completed",
+        "selection_score": 2.8155217615423016,
+        "band_metrics": {
+          "1-12": {
+            "mae": 2.086555719575207,
+            "rmse": 2.7798748433471507,
+            "r2": 0.5793463732847275,
+            "bias": 0.3623686583284655,
+            "valid_count": 9556,
+            "coverage": 0.9782964782964783,
+            "high_wind_count": 447,
+            "high_wind_mae": 4.110891933142472,
+            "high_wind_bias": -3.580392967667889
+          },
+          "13-24": {
+            "mae": 2.444805808450399,
+            "rmse": 3.2479290023240805,
+            "r2": 0.3659096231062112,
+            "bias": 0.008547827564867484,
+            "valid_count": 9373,
+            "coverage": 0.9595618345618345,
+            "high_wind_count": 432,
+            "high_wind_mae": 6.332468231519063,
+            "high_wind_bias": -6.331625254065902
+          },
+          "25-48": {
+            "mae": 2.9943379203337908,
+            "rmse": 3.9225821393205056,
+            "r2": 0.2289843803958097,
+            "bias": 0.14267465875261706,
+            "valid_count": 18937,
+            "coverage": 0.9693386568386568,
+            "high_wind_count": 1250,
+            "high_wind_mae": 7.176453370666504,
+            "high_wind_bias": -7.168897691345215
+          },
+          "49-72": {
+            "mae": 3.7363875978098102,
+            "rmse": 4.748770886271777,
+            "r2": 0.10093911984077797,
+            "bias": 0.20326334787157202,
+            "valid_count": 19148,
+            "coverage": 0.9801392301392301,
+            "high_wind_count": 2419,
+            "high_wind_mae": 6.975837473536188,
+            "high_wind_bias": -6.965751721475577
+          }
+        },
+        "valid_label_counts": {
+          "1-12": 9556,
+          "13-24": 9373,
+          "25-48": 18937,
+          "49-72": 19148
+        },
+        "best_epoch": 3,
+        "runtime_seconds": 50.16410579998046,
+        "checkpoint_path": "output_results/output/models/tuning/transformer/transformer_06/best.pt",
+        "checkpoint_sha256": "19a9f2561e680dbcfbca927cc69713dd20cef8270ff6d59b7b3c54829bc59c2a",
+        "optimizer": "AdamW",
+        "earlystop_score": 2.7480947045332904,
+        "parameter_count": 77480,
+        "log_path": "output_results/output/models/tuning/transformer/transformer_06/training.csv",
+        "log_sha256": "cb05cf705d4ee041a38b4fd3c1d373da342458a168f2b51f7763d4c905b35132"
+      },
+      {
+        "candidate_id": "transformer_07",
+        "config": {
+          "d_model": 64,
+          "nhead": 2,
+          "num_layers": 1,
+          "dim_feedforward": 192,
+          "dropout": 0.2,
+          "learning_rate": 0.0005,
+          "weight_decay": 1e-05,
+          "batch_size": 64,
+          "candidate_id": "transformer_07",
+          "seed": 42
+        },
+        "status": "completed",
+        "selection_score": 2.768247551145161,
+        "band_metrics": {
+          "1-12": {
+            "mae": 2.033702280692048,
+            "rmse": 2.725755765714531,
+            "r2": 0.5955656546116687,
+            "bias": 0.10118508328948374,
+            "valid_count": 9556,
+            "coverage": 0.9782964782964783,
+            "high_wind_count": 447,
+            "high_wind_mae": 4.003924367678512,
+            "high_wind_bias": -3.4093285374993445
+          },
+          "13-24": {
+            "mae": 2.4105647908805667,
+            "rmse": 3.1962569845511144,
+            "r2": 0.3859248996438709,
+            "bias": -0.08098235553068704,
+            "valid_count": 9373,
+            "coverage": 0.9595618345618345,
+            "high_wind_count": 432,
+            "high_wind_mae": 6.002402615767938,
+            "high_wind_bias": -5.978689141847469
+          },
+          "25-48": {
+            "mae": 2.9442859176673615,
+            "rmse": 3.8618310419474247,
+            "r2": 0.252681692573267,
+            "bias": -0.08821821779322711,
+            "valid_count": 18937,
+            "coverage": 0.9693386568386568,
+            "high_wind_count": 1250,
+            "high_wind_mae": 7.311812397384643,
+            "high_wind_bias": -7.288760264205933
+          },
+          "49-72": {
+            "mae": 3.684437215340668,
+            "rmse": 4.7000593961042405,
+            "r2": 0.11928912250519819,
+            "bias": -0.15631831997193446,
+            "valid_count": 19148,
+            "coverage": 0.9801392301392301,
+            "high_wind_count": 2419,
+            "high_wind_mae": 7.436713046207562,
+            "high_wind_bias": -7.422356265100777
+          }
+        },
+        "valid_label_counts": {
+          "1-12": 9556,
+          "13-24": 9373,
+          "25-48": 18937,
+          "49-72": 19148
+        },
+        "best_epoch": 2,
+        "runtime_seconds": 619.499073700048,
+        "checkpoint_path": "output_results/output/models/tuning/transformer/transformer_07/best.pt",
+        "checkpoint_sha256": "e34781c4cf424a10db0f73d4a0d0ada35cd0319f521da70e1fe92a77978eefc8",
+        "optimizer": "AdamW",
+        "earlystop_score": 2.740589101491742,
+        "parameter_count": 51784,
+        "log_path": "output_results/output/models/tuning/transformer/transformer_07/training.csv",
+        "log_sha256": "7ff6043403789ae8d9472f32ac39450153ad8c997648af6656dd85050ad63f69"
+      },
+      {
+        "candidate_id": "transformer_08",
+        "config": {
+          "d_model": 96,
+          "nhead": 8,
+          "num_layers": 3,
+          "dim_feedforward": 128,
+          "dropout": 0.1,
+          "learning_rate": 0.0001,
+          "weight_decay": 1e-05,
+          "batch_size": 64,
+          "candidate_id": "transformer_08",
+          "seed": 42
+        },
+        "status": "completed",
+        "selection_score": 2.817523880809592,
+        "band_metrics": {
+          "1-12": {
+            "mae": 2.0036378417767557,
+            "rmse": 2.6970570014914665,
+            "r2": 0.6040371866375558,
+            "bias": 0.2566751174319983,
+            "valid_count": 9556,
+            "coverage": 0.9782964782964783,
+            "high_wind_count": 447,
+            "high_wind_mae": 4.276549022469744,
+            "high_wind_bias": -3.982672835356437
+          },
+          "13-24": {
+            "mae": 2.421651405953908,
+            "rmse": 3.202395185799843,
+            "r2": 0.38356405323616716,
+            "bias": -0.24391527958337492,
+            "valid_count": 9373,
+            "coverage": 0.9595618345618345,
+            "high_wind_count": 432,
+            "high_wind_mae": 6.427975434947897,
+            "high_wind_bias": -6.4048899732254165
+          },
+          "25-48": {
+            "mae": 3.0534912167692307,
+            "rmse": 3.9875666121365354,
+            "r2": 0.203226309520519,
+            "bias": 0.49033200990727543,
+            "valid_count": 18937,
+            "coverage": 0.9693386568386568,
+            "high_wind_count": 1250,
+            "high_wind_mae": 6.819582161712646,
+            "high_wind_bias": -6.816537181854248
+          },
+          "49-72": {
+            "mae": 3.7913150587384727,
+            "rmse": 4.800438541985953,
+            "r2": 0.08126873562853787,
+            "bias": 0.10254635613124506,
+            "valid_count": 19148,
+            "coverage": 0.9801392301392301,
+            "high_wind_count": 2419,
+            "high_wind_mae": 7.315968399946726,
+            "high_wind_bias": -7.315801650840125
+          }
+        },
+        "valid_label_counts": {
+          "1-12": 9556,
+          "13-24": 9373,
+          "25-48": 18937,
+          "49-72": 19148
+        },
+        "best_epoch": 2,
+        "runtime_seconds": 169.90922729996964,
+        "checkpoint_path": "output_results/output/models/tuning/transformer/transformer_08/best.pt",
+        "checkpoint_sha256": "a0e362eedc7406b21cd9942c4460ddc8e63233a475c80307765ac19ccb73a87d",
+        "optimizer": "AdamW",
+        "earlystop_score": 2.7407308604188096,
+        "parameter_count": 202344,
+        "log_path": "output_results/output/models/tuning/transformer/transformer_08/training.csv",
+        "log_sha256": "670c3c0700267470946303fc0a45d075ee3185323501146e6a8789bab7454d76"
+      }
+    ]
+  },
+  "selected": {
+    "fcnn": {
+      "candidate_id": "fcnn_06",
+      "config": {
+        "hidden_dims": [
+          256,
+          128,
+          64
+        ],
+        "dropout": 0.3,
+        "learning_rate": 0.0003,
+        "batch_size": 256,
+        "candidate_id": "fcnn_06",
+        "seed": 42
+      },
+      "score": 2.724510985413243,
+      "tie_break": "equal MAE score -> mean band RMSE -> mean high-wind MAE -> fewer parameters",
+      "optimizer": "Adam",
+      "checkpoint_path": "output_results/output/models/tuning/fcnn/fcnn_06/best.pt",
+      "checkpoint_sha256": "baece3d3128821480558feac3f8b981004989e010cc1761e4b9549fd80821fa2",
+      "best_epoch": 4
+    },
+    "gru": {
+      "candidate_id": "gru_01",
+      "config": {
+        "hidden_size_1": 32,
+        "hidden_size_2": 48,
+        "dropout": 0.1,
+        "learning_rate": 0.0005,
+        "batch_size": 128,
+        "candidate_id": "gru_01",
+        "seed": 42
+      },
+      "score": 2.718993562620161,
+      "tie_break": "equal MAE score -> mean band RMSE -> mean high-wind MAE -> fewer parameters",
+      "optimizer": "Adam",
+      "checkpoint_path": "output_results/output/models/tuning/gru/gru_01/best.pt",
+      "checkpoint_sha256": "b0176f3068ae8c5975039a011b3df638ac7cd5bb12b346fc55445cf995c3657e",
+      "best_epoch": 4
+    },
+    "lstm": {
+      "candidate_id": "lstm_04",
+      "config": {
+        "hidden_size_1": 32,
+        "hidden_size_2": 48,
+        "dropout": 0.2,
+        "learning_rate": 0.001,
+        "batch_size": 128,
+        "candidate_id": "lstm_04",
+        "seed": 42
+      },
+      "score": 2.752477002015489,
+      "tie_break": "equal MAE score -> mean band RMSE -> mean high-wind MAE -> fewer parameters",
+      "optimizer": "Adam",
+      "checkpoint_path": "output_results/output/models/tuning/lstm/lstm_04/best.pt",
+      "checkpoint_sha256": "163d738f745f9bb9ce6eb4e71102e5d5ed2cd63081c245748b42e2f9108310d4",
+      "best_epoch": 2
+    },
+    "tcn": {
+      "candidate_id": "tcn_01",
+      "config": {
+        "channels": 32,
+        "kernel_size": 2,
+        "dilations": [
+          1,
+          2,
+          4,
+          8
+        ],
+        "dropout": 0.1,
+        "learning_rate": 0.0003,
+        "batch_size": 128,
+        "candidate_id": "tcn_01",
+        "seed": 42
+      },
+      "score": 2.7329341301691694,
+      "tie_break": "equal MAE score -> mean band RMSE -> mean high-wind MAE -> fewer parameters",
+      "optimizer": "Adam",
+      "checkpoint_path": "output_results/output/models/tuning/tcn/tcn_01/best.pt",
+      "checkpoint_sha256": "9428307b120456ddb1ae8439010d88f325883a7bcf22b2b2fd582ae52beecb9d",
+      "best_epoch": 4
+    },
+    "transformer": {
+      "candidate_id": "transformer_01",
+      "config": {
+        "d_model": 32,
+        "nhead": 8,
+        "num_layers": 2,
+        "dim_feedforward": 64,
+        "dropout": 0.1,
+        "learning_rate": 0.0003,
+        "weight_decay": 1e-05,
+        "batch_size": 64,
+        "candidate_id": "transformer_01",
+        "seed": 42
+      },
+      "score": 2.752608057578926,
+      "tie_break": "equal MAE score -> mean band RMSE -> mean high-wind MAE -> fewer parameters",
+      "optimizer": "AdamW",
+      "checkpoint_path": "output_results/output/models/tuning/transformer/transformer_01/best.pt",
+      "checkpoint_sha256": "a26ea4926a2248a31124a09700b232a546282d7fae9e84c3f721b0bbf3979268",
+      "best_epoch": 2
+    }
+  },
+  "selection_timestamp_utc": "2026-10-04T09:29:51.044126Z",
+  "test_metrics_loaded": false
+}

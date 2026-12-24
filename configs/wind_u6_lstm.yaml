@@ -1,0 +1,42 @@
+data:
+  input_dir: output/uncertainty_training_data
+  run_dir: output/uncertainty_runs/wind_u6_lstm_v1
+model:
+  dimension: 64
+  heads: 4
+  layers: 6
+  dropout: 0.1
+  uem_samples: 4
+  lstm_backbone: true
+  lstm_hidden: 64
+  lstm_layers: 2
+  lstm_residual_scale: 0.25
+training:
+  seed: 20261007
+  batch_size: 16
+  epochs: 100
+  patience: 12
+  learning_rate: 0.0005
+  weight_decay: 0.0001
+  gradient_clip: 1.0
+loss:
+  forecast_weight: 1.0
+  repair_weight: 0.5
+  identity_weight: 0.1
+  physical_weight: 0.05
+inference:
+  mc_passes: 20
+  confidence_epsilons_knots: [1.0, 2.0]
+calibration:
+  alpha: 0.1
+  learning_rate: 0.00005
+  epochs: 30
+  mc_passes_train: 4
+  max_linear_candidates: 8
+split:
+  train: train
+  validation: validation
+  calibration_fit: calibration_fit
+  calibration_select: calibration_select
+  calibration_audit: calibration_audit
+  test: test

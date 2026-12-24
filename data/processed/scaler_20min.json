@@ -1,0 +1,76 @@
+{
+  "fit_source": "accepted train_20min windows only",
+  "input_features": [
+    "sknt",
+    "drct_sin",
+    "drct_cos",
+    "tmpf",
+    "dwpf",
+    "relh",
+    "alti",
+    "hour_sin",
+    "hour_cos",
+    "day_of_year_sin",
+    "day_of_year_cos"
+  ],
+  "scaled_input_features": [
+    "sknt",
+    "drct_sin",
+    "drct_cos",
+    "tmpf",
+    "dwpf",
+    "relh",
+    "alti"
+  ],
+  "passthrough_input_features": [
+    "hour_sin",
+    "hour_cos",
+    "day_of_year_sin",
+    "day_of_year_cos"
+  ],
+  "input": {
+    "sknt": {
+      "mean": 8.55926476241236,
+      "scale": 4.645052299166346,
+      "count": 7254864
+    },
+    "drct_sin": {
+      "mean": -0.122754480313146,
+      "scale": 0.620555741139841,
+      "count": 7254864
+    },
+    "drct_cos": {
+      "mean": -0.07847115026731924,
+      "scale": 0.7691813582082625,
+      "count": 7254864
+    },
+    "tmpf": {
+      "mean": 49.219651051886004,
+      "scale": 21.181415481961896,
+      "count": 7254864
+    },
+    "dwpf": {
+      "mean": 38.72691062917318,
+      "scale": 20.12150948365526,
+      "count": 7254864
+    },
+    "relh": {
+      "mean": 70.03617396995718,
+      "scale": 18.275973310964293,
+      "count": 7254864
+    },
+    "alti": {
+      "mean": 30.020075056927364,
+      "scale": 0.2267052967548006,
+      "count": 7254864
+    }
+  },
+  "target": {
+    "field": "sknt",
+    "unit": "knots",
+    "mean_knots": 8.533210632965787,
+    "scale_knots": 4.697597644013114,
+    "count": 100762,
+    "inverse_transform": "y_knots = y * scale_knots + mean_knots"
+  }
+}

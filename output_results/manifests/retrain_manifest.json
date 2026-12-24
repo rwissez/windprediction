@@ -1,0 +1,320 @@
+{
+  "status": "completed",
+  "train_origins": 133734,
+  "fit_years": "2007-2018",
+  "issue_time_utc": "2026-10-10T00:00:00Z",
+  "models": {
+    "fcnn": {
+      "candidate_id": "fcnn_06",
+      "config": {
+        "hidden_dims": [
+          256,
+          128,
+          64
+        ],
+        "dropout": 0.3,
+        "learning_rate": 0.0003,
+        "batch_size": 256,
+        "candidate_id": "fcnn_06",
+        "seed": 42
+      },
+      "epochs": 4,
+      "best_selection_earlystop_epoch": 4,
+      "runtime_seconds": 8.170638300012797,
+      "train_origins": 133734,
+      "scaler": {
+        "schema_version": 1,
+        "fit_role": "final_train_2007_2018",
+        "feature_order": [
+          "sknt",
+          "drct_sin",
+          "drct_cos",
+          "tmpf",
+          "dwpf",
+          "relh",
+          "alti",
+          "hour_sin",
+          "hour_cos",
+          "day_of_year_sin",
+          "day_of_year_cos"
+        ],
+        "input_mean": [
+          8.634554540642345,
+          -0.10772395120161614,
+          -0.06291238311593629,
+          49.563603936552,
+          39.249279233924376,
+          70.54327244545894,
+          30.015884424953605
+        ],
+        "input_scale": [
+          4.634085040066394,
+          0.6243896362653999,
+          0.7698314144831268,
+          21.159237567536618,
+          20.122568235971332,
+          18.47975479014283,
+          0.2272135666024494
+        ],
+        "target_mean": 8.512762069702148,
+        "target_scale": 4.694643020629883,
+        "target_unit": "knots",
+        "target_valid_count": 9317844
+      },
+      "checkpoint": "output_results/output/models/fcnn_tuned_best.pt",
+      "checkpoint_sha256": "87a2e40a861ed1a298f77a66f9c089ca323e7fbaca0fa13a34f92e586e9846dd",
+      "log": "output_results/output/logs/fcnn_tuned_log.csv",
+      "selection_candidate_checkpoint": "output_results/output/models/tuning/fcnn/fcnn_06/best.pt",
+      "selection_checkpoint_sha256": "baece3d3128821480558feac3f8b981004989e010cc1761e4b9549fd80821fa2"
+    },
+    "gru": {
+      "candidate_id": "gru_01",
+      "config": {
+        "hidden_size_1": 32,
+        "hidden_size_2": 48,
+        "dropout": 0.1,
+        "learning_rate": 0.0005,
+        "batch_size": 128,
+        "candidate_id": "gru_01",
+        "seed": 42
+      },
+      "epochs": 4,
+      "best_selection_earlystop_epoch": 4,
+      "runtime_seconds": 15.443966599996202,
+      "train_origins": 133734,
+      "scaler": {
+        "schema_version": 1,
+        "fit_role": "final_train_2007_2018",
+        "feature_order": [
+          "sknt",
+          "drct_sin",
+          "drct_cos",
+          "tmpf",
+          "dwpf",
+          "relh",
+          "alti",
+          "hour_sin",
+          "hour_cos",
+          "day_of_year_sin",
+          "day_of_year_cos"
+        ],
+        "input_mean": [
+          8.634554540642345,
+          -0.10772395120161614,
+          -0.06291238311593629,
+          49.563603936552,
+          39.249279233924376,
+          70.54327244545894,
+          30.015884424953605
+        ],
+        "input_scale": [
+          4.634085040066394,
+          0.6243896362653999,
+          0.7698314144831268,
+          21.159237567536618,
+          20.122568235971332,
+          18.47975479014283,
+          0.2272135666024494
+        ],
+        "target_mean": 8.512762069702148,
+        "target_scale": 4.694643020629883,
+        "target_unit": "knots",
+        "target_valid_count": 9317844
+      },
+      "checkpoint": "output_results/output/models/gru_tuned_best.pt",
+      "checkpoint_sha256": "fd1a929a4cc6e98a691b8ba67e7e0dd983ec5da76ad92df6ade7d7f0fd5ff34d",
+      "log": "output_results/output/logs/gru_tuned_log.csv",
+      "selection_candidate_checkpoint": "output_results/output/models/tuning/gru/gru_01/best.pt",
+      "selection_checkpoint_sha256": "b0176f3068ae8c5975039a011b3df638ac7cd5bb12b346fc55445cf995c3657e"
+    },
+    "lstm": {
+      "candidate_id": "lstm_04",
+      "config": {
+        "hidden_size_1": 32,
+        "hidden_size_2": 48,
+        "dropout": 0.2,
+        "learning_rate": 0.001,
+        "batch_size": 128,
+        "candidate_id": "lstm_04",
+        "seed": 42
+      },
+      "epochs": 2,
+      "best_selection_earlystop_epoch": 2,
+      "runtime_seconds": 7.836238000076264,
+      "train_origins": 133734,
+      "scaler": {
+        "schema_version": 1,
+        "fit_role": "final_train_2007_2018",
+        "feature_order": [
+          "sknt",
+          "drct_sin",
+          "drct_cos",
+          "tmpf",
+          "dwpf",
+          "relh",
+          "alti",
+          "hour_sin",
+          "hour_cos",
+          "day_of_year_sin",
+          "day_of_year_cos"
+        ],
+        "input_mean": [
+          8.634554540642345,
+          -0.10772395120161614,
+          -0.06291238311593629,
+          49.563603936552,
+          39.249279233924376,
+          70.54327244545894,
+          30.015884424953605
+        ],
+        "input_scale": [
+          4.634085040066394,
+          0.6243896362653999,
+          0.7698314144831268,
+          21.159237567536618,
+          20.122568235971332,
+          18.47975479014283,
+          0.2272135666024494
+        ],
+        "target_mean": 8.512762069702148,
+        "target_scale": 4.694643020629883,
+        "target_unit": "knots",
+        "target_valid_count": 9317844
+      },
+      "checkpoint": "output_results/output/models/lstm_tuned_best.pt",
+      "checkpoint_sha256": "3fa1561404017feb7ab8cd893ed6921e7e43229b70f4fb22ba5d5483806cbc99",
+      "log": "output_results/output/logs/lstm_tuned_log.csv",
+      "selection_candidate_checkpoint": "output_results/output/models/tuning/lstm/lstm_04/best.pt",
+      "selection_checkpoint_sha256": "163d738f745f9bb9ce6eb4e71102e5d5ed2cd63081c245748b42e2f9108310d4"
+    },
+    "tcn": {
+      "candidate_id": "tcn_01",
+      "config": {
+        "channels": 32,
+        "kernel_size": 2,
+        "dilations": [
+          1,
+          2,
+          4,
+          8
+        ],
+        "dropout": 0.1,
+        "learning_rate": 0.0003,
+        "batch_size": 128,
+        "candidate_id": "tcn_01",
+        "seed": 42
+      },
+      "epochs": 4,
+      "best_selection_earlystop_epoch": 4,
+      "runtime_seconds": 24.858268899959512,
+      "train_origins": 133734,
+      "scaler": {
+        "schema_version": 1,
+        "fit_role": "final_train_2007_2018",
+        "feature_order": [
+          "sknt",
+          "drct_sin",
+          "drct_cos",
+          "tmpf",
+          "dwpf",
+          "relh",
+          "alti",
+          "hour_sin",
+          "hour_cos",
+          "day_of_year_sin",
+          "day_of_year_cos"
+        ],
+        "input_mean": [
+          8.634554540642345,
+          -0.10772395120161614,
+          -0.06291238311593629,
+          49.563603936552,
+          39.249279233924376,
+          70.54327244545894,
+          30.015884424953605
+        ],
+        "input_scale": [
+          4.634085040066394,
+          0.6243896362653999,
+          0.7698314144831268,
+          21.159237567536618,
+          20.122568235971332,
+          18.47975479014283,
+          0.2272135666024494
+        ],
+        "target_mean": 8.512762069702148,
+        "target_scale": 4.694643020629883,
+        "target_unit": "knots",
+        "target_valid_count": 9317844
+      },
+      "checkpoint": "output_results/output/models/tcn_tuned_best.pt",
+      "checkpoint_sha256": "d8d07e5d043b7e07a37d419b60ac3ece92724640924727eb06bd9589bf568226",
+      "log": "output_results/output/logs/tcn_tuned_log.csv",
+      "selection_candidate_checkpoint": "output_results/output/models/tuning/tcn/tcn_01/best.pt",
+      "selection_checkpoint_sha256": "9428307b120456ddb1ae8439010d88f325883a7bcf22b2b2fd582ae52beecb9d"
+    },
+    "transformer": {
+      "candidate_id": "transformer_01",
+      "config": {
+        "d_model": 32,
+        "nhead": 8,
+        "num_layers": 2,
+        "dim_feedforward": 64,
+        "dropout": 0.1,
+        "learning_rate": 0.0003,
+        "weight_decay": 1e-05,
+        "batch_size": 64,
+        "candidate_id": "transformer_01",
+        "seed": 42
+      },
+      "epochs": 2,
+      "best_selection_earlystop_epoch": 2,
+      "runtime_seconds": 26.432276400038972,
+      "train_origins": 133734,
+      "scaler": {
+        "schema_version": 1,
+        "fit_role": "final_train_2007_2018",
+        "feature_order": [
+          "sknt",
+          "drct_sin",
+          "drct_cos",
+          "tmpf",
+          "dwpf",
+          "relh",
+          "alti",
+          "hour_sin",
+          "hour_cos",
+          "day_of_year_sin",
+          "day_of_year_cos"
+        ],
+        "input_mean": [
+          8.634554540642345,
+          -0.10772395120161614,
+          -0.06291238311593629,
+          49.563603936552,
+          39.249279233924376,
+          70.54327244545894,
+          30.015884424953605
+        ],
+        "input_scale": [
+          4.634085040066394,
+          0.6243896362653999,
+          0.7698314144831268,
+          21.159237567536618,
+          20.122568235971332,
+          18.47975479014283,
+          0.2272135666024494
+        ],
+        "target_mean": 8.512762069702148,
+        "target_scale": 4.694643020629883,
+        "target_unit": "knots",
+        "target_valid_count": 9317844
+      },
+      "checkpoint": "output_results/output/models/transformer_tuned_best.pt",
+      "checkpoint_sha256": "7a1056bcd1a8b8506b2c077847b33a0c7dc86a8a629978827800021113de0794",
+      "log": "output_results/output/logs/transformer_tuned_log.csv",
+      "selection_candidate_checkpoint": "output_results/output/models/tuning/transformer/transformer_01/best.pt",
+      "selection_checkpoint_sha256": "a26ea4926a2248a31124a09700b232a546282d7fae9e84c3f721b0bbf3979268"
+    }
+  }
+}

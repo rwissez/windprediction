@@ -1,0 +1,36 @@
+seed: 42
+candidate_count: 8
+models:
+  fcnn:
+    hidden_dims: [[256, 128, 64], [256, 128], [512, 256, 128], [128, 64]]
+    dropout: [0.1, 0.2, 0.3]
+    learning_rate: [0.0003, 0.0005, 0.001]
+    batch_size: [64, 128, 256]
+  gru:
+    hidden_size_1: [32, 64, 96]
+    hidden_size_2: [16, 32, 48]
+    dropout: [0.1, 0.2, 0.3]
+    learning_rate: [0.0003, 0.0005, 0.001]
+    batch_size: [64, 128, 256]
+  lstm:
+    hidden_size_1: [32, 64, 96]
+    hidden_size_2: [16, 32, 48]
+    dropout: [0.1, 0.2, 0.3]
+    learning_rate: [0.0003, 0.0005, 0.001]
+    batch_size: [64, 128, 256]
+  tcn:
+    channels: [32, 64, 96]
+    kernel_size: [2, 3, 5]
+    dilations: [[1, 2, 4], [1, 2, 4, 8]]
+    dropout: [0.1, 0.2, 0.3]
+    learning_rate: [0.0003, 0.0005, 0.001]
+    batch_size: [64, 128, 256]
+  transformer:
+    d_model: [32, 64, 96]
+    nhead: [2, 4, 8]
+    num_layers: [1, 2, 3]
+    dim_feedforward: [64, 128, 192]
+    dropout: [0.1, 0.2]
+    learning_rate: [0.0001, 0.0003, 0.0005]
+    weight_decay: [0.000001, 0.00001, 0.0001]
+    batch_size: [64, 128, 256]

@@ -1,0 +1,58 @@
+{
+  "status": "completed",
+  "started_at_utc": "2026-10-04T09:31:06.059941Z",
+  "completed_at_utc": "2026-10-04T09:31:11.878290Z",
+  "test_origin_count": 1092,
+  "origin_manifest_sha256": "c8baa613c782347ced0c73d19a13d86a49faafd06168269e209eab59bdd91c3c",
+  "selection_manifest_sha256": "b8dc7bd498117a646686c626912f985481d64d869f2bb656134cc1098ccd2ee0",
+  "models": {
+    "fcnn": {
+      "checkpoint": "output_results/output/models/fcnn_tuned_best.pt",
+      "checkpoint_sha256": "87a2e40a861ed1a298f77a66f9c089ca323e7fbaca0fa13a34f92e586e9846dd"
+    },
+    "gru": {
+      "checkpoint": "output_results/output/models/gru_tuned_best.pt",
+      "checkpoint_sha256": "fd1a929a4cc6e98a691b8ba67e7e0dd983ec5da76ad92df6ade7d7f0fd5ff34d"
+    },
+    "lstm": {
+      "checkpoint": "output_results/output/models/lstm_tuned_best.pt",
+      "checkpoint_sha256": "3fa1561404017feb7ab8cd893ed6921e7e43229b70f4fb22ba5d5483806cbc99"
+    },
+    "tcn": {
+      "checkpoint": "output_results/output/models/tcn_tuned_best.pt",
+      "checkpoint_sha256": "d8d07e5d043b7e07a37d419b60ac3ece92724640924727eb06bd9589bf568226"
+    },
+    "transformer": {
+      "checkpoint": "output_results/output/models/transformer_tuned_best.pt",
+      "checkpoint_sha256": "7a1056bcd1a8b8506b2c077847b33a0c7dc86a8a629978827800021113de0794"
+    },
+    "fcnn_recursive": {
+      "checkpoint": "output_results/output/models/fcnn_best.pt",
+      "checkpoint_sha256": "55bd4c8fb0e3c48a0b46adb4ce8440b9078554b8f6719e2848de037bb79e6025",
+      "covariate_assumption": "persist all future weather covariates at issue time"
+    },
+    "gru_recursive": {
+      "checkpoint": "output_results/output/models/gru_best.pt",
+      "checkpoint_sha256": "a7929b82d9b359a1371426c080a98eab22269a417d769fbc56b0e5913f9943ac",
+      "covariate_assumption": "persist all future weather covariates at issue time"
+    },
+    "lstm_recursive": {
+      "checkpoint": "output_results/output/models/lstm_best.pt",
+      "checkpoint_sha256": "0129aa97397f8627dac36ab3005688eb0c0f3eb1745489d3c533e2d203cb3b9e",
+      "covariate_assumption": "persist all future weather covariates at issue time"
+    },
+    "tcn_recursive": {
+      "checkpoint": "output_results/output/models/tcn_best.pt",
+      "checkpoint_sha256": "16f84bad0a4b0ded5ca19a409547410e145c39fcbc45b33d43b600fdca4fa8ae",
+      "covariate_assumption": "persist all future weather covariates at issue time"
+    },
+    "transformer_recursive": {
+      "checkpoint": "output_results/output/models/transformer_best.pt",
+      "checkpoint_sha256": "96b9454cacead31f0d24e23304cec8bb9d8c6dfce2f75bbf82553ff19e58c51c",
+      "covariate_assumption": "persist all future weather covariates at issue time"
+    }
+  },
+  "metrics_csv": "output_results/output/metrics/all_models_tuned_metrics.csv",
+  "predictions_csv": "output_results/output/predictions/all_models_test_predictions.csv",
+  "test_metrics_loaded": true
+}

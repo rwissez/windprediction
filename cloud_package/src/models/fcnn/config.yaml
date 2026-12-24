@@ -1,0 +1,37 @@
+{
+  "model": {
+    "name": "FCNN",
+    "input_dim": 792,
+    "input_shape": [72, 11],
+    "hidden_dims": [256, 128, 64],
+    "dropout": 0.2,
+    "output_dim": 1,
+    "activation": "ReLU"
+  },
+  "training": {
+    "loss": "MSELoss",
+    "optimizer": "Adam",
+    "learning_rate": 0.001,
+    "batch_size": 128,
+    "seed": 42,
+    "early_stopping_patience": 10,
+    "scheduler": "ReduceLROnPlateau",
+    "scheduler_patience": 5,
+    "scheduler_factor": 0.5,
+    "checkpoint_interval": 10
+  },
+  "modes": {
+    "quick": {
+      "epochs": 30,
+      "max_train_samples": 10000,
+      "max_validation_samples": 5000,
+      "max_test_samples": 5000
+    },
+    "full": {
+      "epochs": 100,
+      "max_train_samples": null,
+      "max_validation_samples": null,
+      "max_test_samples": null
+    }
+  }
+}

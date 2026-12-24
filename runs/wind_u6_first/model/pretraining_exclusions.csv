@@ -1,0 +1,2 @@
+sample_id,station,issue_time_utc,history_date,target_date,partition,development_role,eligible,exclusion_reason,history_grid_points,target_grid_points,history_observed_rows,target_observed_rows,history_fitted_cells,history_missing_cells,target_observed_points,target_fitted_points,target_missing_points,max_history_row_gap_minutes,max_target_row_gap_minutes
+CNC_20040412T000000Z,CNC,2004-04-12T00:00:00Z,2004-04-11,2004-04-12,development,train,True,all_history_numeric_fields_missing,72,72,1,70,0,1512,0,72,0,,60.0

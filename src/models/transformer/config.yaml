@@ -1,0 +1,48 @@
+# Transformer-specific training configuration. Paths are relative to project root.
+data:
+  train: data/processed/train_windows_20min.npz
+  validation: data/processed/validation_windows_20min.npz
+  test: data/processed/test_windows_20min.npz
+  feature_order: data/processed/feature_order.json
+  scaler: data/processed/scaler_20min.json
+
+model:
+  input_dim: 11
+  sequence_length: 72
+  d_model: 64
+  nhead: 4
+  num_layers: 2
+  dim_feedforward: 128
+  dropout: 0.1
+  pooling: mean
+
+modes:
+  quick:
+    epochs: 30
+    max_train_samples: 10000
+    max_validation_samples: 5000
+    max_test_samples: 5000
+  full:
+    epochs: 100
+    max_train_samples: null
+    max_validation_samples: null
+    max_test_samples: null
+
+training:
+  # Intentional exception for this architecture: retain AdamW, batch 256,
+  # early-stop patience 12, and ReduceLROnPlateau patience 4.
+  epochs: 100
+  batch_size: 256
+  learning_rate: 0.0005
+  weight_decay: 0.00001
+  patience: 12
+  min_delta: 0.000001
+  seed: 42
+  num_workers: 0
+  pin_memory: true
+
+outputs:
+  checkpoint: output/models/transformer_best.pt
+  log: output/logs/transformer_log.csv
+  metrics: output/metrics/transformer_metrics.csv
+  predictions: output/predictions/transformer_predictions.csv

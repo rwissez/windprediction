@@ -1,0 +1,129 @@
+{
+  "project": "cnc_asos_data_pipeline",
+  "source": {
+    "files": ["CNC (2).csv"], "station": "CNC", "timestamp_column": "valid",
+    "timestamp_format": "%Y-%m-%d %H:%M", "timezone": "UTC",
+    "missing_tokens": ["M", "", "NaN", "nan"], "encoding": "utf-8-sig"
+  },
+  "deduplication": {
+    "policy": "keep_all_and_report", "key": ["station", "valid"],
+    "rationale": "Do not discard conflicting observations without review."
+  },
+  "quality": {
+    "wind_speed_column": "sknt", "gust_column": "gust",
+    "direction_columns": ["drct", "peak_wind_drct"],
+    "temperature_columns": ["tmpf", "dwpf", "feel"],
+    "relative_humidity_column": "relh", "precipitation_column": "p01i",
+    "pressure_columns": ["alti", "mslp"], "visibility_column": "vsby",
+    "plausible_review_ranges": {"sknt": [0, 200], "gust": [0, 250], "drct": [0, 360], "relh": [0, 100]}
+  },
+  "cleaning": {
+    "remove_invalid_timestamps": false, "remove_non_target_station": false,
+    "remove_duplicates": false, "imputation": "none", "normalize_units": false,
+    "retain_suspect_values": true
+  },
+  "split": {
+    "status": "20min_split_configured",
+    "selection_note": "Use the 20-minute cleaned dataset. Train/validation use 5-minute-source aggregates; reference is analysis-only. All end boundaries are exclusive.",
+    "timezone": "UTC",
+    "boundaries": {
+      "train": ["2007-01-01T00:00:00Z", "2017-01-01T00:00:00Z"],
+      "validation": ["2017-01-01T00:00:00Z", "2019-01-01T00:00:00Z"],
+      "test": ["2023-01-01T00:00:00Z", "2026-10-03T00:00:00Z"],
+      "reference": ["2019-01-01T00:00:00Z", "2023-01-01T00:00:00Z"]
+    },
+    "end_exclusive": true,
+    "cadence_tolerance_minutes": 2,
+    "reference_participates_in_training": false,
+    "source_file": "data/interim/cnc_clean_20min.csv"
+  },
+  "target_frequency": "20min",
+  "target_timeline": {
+    "timezone": "UTC",
+    "start": "2026-10-10T00:15:00Z",
+    "end_exclusive": "2026-10-11T00:15:00Z",
+    "points": 72,
+    "prediction_issue_time": null,
+    "history_policy": null
+  },
+  "granularity_filter": {
+    "enabled": false,
+    "interval_minutes": 20,
+    "max_deviation_minutes": 0,
+    "note": "Do not filter raw observations solely by interval; resampling policy must be defined for training and inference."
+  },
+  "aggregation": {
+    "enabled": true,
+    "method": "mean",
+    "min_valid_values": 2,
+    "wind_direction": "vector_mean",
+    "target_frequency": "20min",
+    "target_anchor_minutes": [15, 35, 55],
+    "fine_source_years": [2007, 2008, 2009, 2010, 2011, 2012, 2013, 2014, 2015, 2016, 2017, 2018],
+    "direct_source_years": [2019, 2020, 2021, 2023, 2024, 2025, 2026],
+    "mixed_source_years": [2022],
+    "excluded_years_before": 2007,
+    "wind_speed_column": "sknt",
+    "minimum_valid_observations_per_bin": 2,
+    "fine_source_offsets_minutes": [-15, -10, -5, 0],
+    "field_rules": {
+      "sknt": "arithmetic_mean",
+      "drct": "vector_mean_degrees",
+      "tmpf": "arithmetic_mean",
+      "dwpf": "arithmetic_mean",
+      "relh": "arithmetic_mean",
+      "alti": "arithmetic_mean"
+    },
+    "mixed_year_policy": "use_exact_target_observation_if_present_else_fine_source_aggregate",
+    "duplicate_policy": "collapse_identical_rows; keep_first_and_flag_conflicting_rows",
+    "interpolation": "none",
+    "bin_anchor": "UTC 00:15; bins start at :15, :35, :55",
+    "note": "Years before 2007 are excluded because no 20-minute conversion rule was specified. No interpolation, normalization, window building, or model training is performed."
+  },
+  "prediction_task": {
+    "target_date": "2026-10-10",
+    "target_time_start": "00:15",
+    "target_time_end": "23:55",
+    "interval_minutes": 20,
+    "num_predictions": 72
+  },
+  "split_20min": {
+    "train": ["2007-01-01", "2016-12-31"],
+    "validation": ["2017-01-01", "2018-12-31"],
+    "test": ["2023-01-01", "2026-10-02"],
+    "reference": ["2019-01-01", "2022-12-31"]
+  },
+  "features": {
+    "input": ["sknt", "drct", "tmpf", "dwpf", "relh", "alti"],
+    "time_features": ["hour_sin", "hour_cos", "day_of_year_sin", "day_of_year_cos"],
+    "target": "sknt",
+    "exclude": ["peak_wind_gust", "peak_wind_drct", "peak_wind_time", "metar", "feel"]
+  },
+  "window": {
+    "input_length": 72,
+    "forecast_horizon": 1,
+    "max_missing_ratio": 0.2
+  },
+  "predict_input": {
+    "start": "2026-10-08 00:00",
+    "end": "2026-10-09 12:00",
+    "fallback": "same_time_previous_day"
+  },
+  "windows": {
+    "enabled": true,
+    "target": "sknt",
+    "cadence_minutes": 20,
+    "history_steps": 72,
+    "horizon_steps": 1,
+    "raw_features": ["sknt", "drct", "tmpf", "dwpf", "relh", "alti"],
+    "direction_encoding": "sin_cos",
+    "time_features": ["hour_sin", "hour_cos", "day_of_year_sin", "day_of_year_cos"],
+    "max_missing_fraction": 0.2,
+    "short_gap_max_points": 2,
+    "long_gap_min_points": 3,
+    "interpolation": "linear_internal_only_within_each_input_window",
+    "fit_scaler_on": "accepted_train_windows_only",
+    "scale_time_features": false,
+    "exclude_from_features_by_default": ["peak_wind_gust", "peak_wind_drct", "peak_wind_time", "metar"]
+  }
+}

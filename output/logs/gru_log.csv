@@ -1,0 +1,3 @@
+﻿epoch,train_mse_scaled,validation_mse_scaled,learning_rate,elapsed_seconds
+1,0.5652275495,0.2808541805,0.001,0.518
+2,0.2285167631,0.2189795887,0.001,0.587

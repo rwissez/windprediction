@@ -1,0 +1,4 @@
+*.pt binary
+*.png binary
+*.sh text eol=lf
+WEIGHTS.sha256 text eol=lf

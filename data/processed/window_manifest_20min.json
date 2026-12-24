@@ -1,0 +1,111 @@
+{
+  "target": "sknt",
+  "target_unit": "knots",
+  "target_horizon_steps": 1,
+  "cadence_minutes": 20,
+  "history_steps": 72,
+  "history_span_minutes": 1440,
+  "input_indexing": "target at index i; X uses i-72 through i-1 only",
+  "no_cross_split_windows": true,
+  "feature_order": [
+    "sknt",
+    "drct_sin",
+    "drct_cos",
+    "tmpf",
+    "dwpf",
+    "relh",
+    "alti",
+    "hour_sin",
+    "hour_cos",
+    "day_of_year_sin",
+    "day_of_year_cos"
+  ],
+  "raw_input_fields": [
+    "sknt",
+    "drct",
+    "tmpf",
+    "dwpf",
+    "relh",
+    "alti"
+  ],
+  "direction_encoding": "sin(degrees), cos(degrees)",
+  "time_feature_timezone": "UTC",
+  "time_features": [
+    "hour_sin",
+    "hour_cos",
+    "day_of_year_sin",
+    "day_of_year_cos"
+  ],
+  "missing_policy": {
+    "missing_fraction_basis": "raw 6 weather fields before imputation; >20% drops sample",
+    "short_gap": "1-2 consecutive missing points; linear interpolation only when bounded by valid points inside this input window",
+    "long_gap": "3 or more consecutive missing points in any weather feature drops sample",
+    "target_missing": "drops sample"
+  },
+  "input_scaler": "data/processed/scaler_20min.json; fitted on accepted train input windows only",
+  "target_scaler": "training y only; inverse transform via knots = y_scaled * scale_knots + mean_knots",
+  "outputs": {
+    "train": "data\\processed\\train_windows_20min.npz",
+    "validation": "data\\processed\\validation_windows_20min.npz",
+    "test": "data\\processed\\test_windows_20min.npz"
+  },
+  "splits": {
+    "train": {
+      "source_rows": 263016,
+      "candidate_windows": 262944,
+      "accepted_samples": 100762,
+      "rejected_windows": 57734,
+      "rejected_by_reason": {
+        "target_missing": 30130,
+        "input_missing_over_20_percent": 6270,
+        "timestamp_interval_invalid": 0,
+        "long_gap_ge_3_points": 16139,
+        "unfillable_window_edge_gap": 5195
+      },
+      "input_missing_related_rejections": 27604,
+      "target_time_range_utc": {
+        "first": "2007-01-02T06:15:00Z",
+        "last": "2016-12-31T23:55:00Z"
+      },
+      "npz_file": "data\\processed\\train_windows_20min.npz"
+    },
+    "validation": {
+      "source_rows": 52560,
+      "candidate_windows": 52488,
+      "accepted_samples": 31512,
+      "rejected_windows": 13544,
+      "rejected_by_reason": {
+        "target_missing": 7534,
+        "input_missing_over_20_percent": 1336,
+        "timestamp_interval_invalid": 0,
+        "long_gap_ge_3_points": 3348,
+        "unfillable_window_edge_gap": 1326
+      },
+      "input_missing_related_rejections": 6010,
+      "target_time_range_utc": {
+        "first": "2017-01-02T00:15:00Z",
+        "last": "2018-10-05T12:15:00Z"
+      },
+      "npz_file": "data\\processed\\validation_windows_20min.npz"
+    },
+    "test": {
+      "source_rows": 98712,
+      "candidate_windows": 98640,
+      "accepted_samples": 75608,
+      "rejected_windows": 23032,
+      "rejected_by_reason": {
+        "target_missing": 4066,
+        "input_missing_over_20_percent": 3127,
+        "timestamp_interval_invalid": 0,
+        "long_gap_ge_3_points": 11613,
+        "unfillable_window_edge_gap": 4226
+      },
+      "input_missing_related_rejections": 18966,
+      "target_time_range_utc": {
+        "first": "2023-01-02T00:15:00Z",
+        "last": "2026-10-02T23:55:00Z"
+      },
+      "npz_file": "data\\processed\\test_windows_20min.npz"
+    }
+  }
+}

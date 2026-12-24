@@ -1,0 +1,38 @@
+model:
+  name: TCN
+  input_channels: 11
+  sequence_length: 72
+  layers: 3
+  channels: 64
+  kernel_size: 3
+  dilations: [1, 2, 4]
+  dropout: 0.2
+  output_size: 1
+modes:
+  quick:
+    epochs: 30
+    max_train_samples: 10000
+    max_validation_samples: 5000
+    max_test_samples: 5000
+  full:
+    epochs: 100
+    max_train_samples: null
+    max_validation_samples: null
+    max_test_samples: null
+training:
+  loss: MSELoss
+  optimizer: Adam
+  learning_rate: 0.001
+  batch_size: 128
+  epochs: 100
+  early_stopping_patience: 10
+  scheduler: ReduceLROnPlateau
+  scheduler_patience: 5
+  scheduler_factor: 0.5
+  seed: 42
+  checkpoint_every: 10
+data:
+  train: data/processed/train_windows_20min_tcn.npz
+  validation: data/processed/validation_windows_20min_tcn.npz
+  test: data/processed/test_windows_20min_tcn.npz
+  scaler: data/processed/scaler_20min.json
